@@ -1,5 +1,10 @@
 package com.iqbalansyori.izzah.presentation.navigation
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,6 +15,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraphBuilder
@@ -93,9 +100,17 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
         }
         composable<WelcomeRoute> { WelcomeScreen(onStart = { nav.navigate(OnboardingGraph) }, onPin = { nav.navigate(RestoreRoute) }) }
         composable<RestoreRoute> {
+            val context = LocalContext.current
+            val toMain = { nav.navigate(MainRoute()) { popUpTo(nav.graph.id) { inclusive = true } } }
+            val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { toMain() }
             RestoreRoot(
                 onBack = { nav.popBackStack() },
-                onRestored = { nav.navigate(MainRoute()) { popUpTo(nav.graph.id) { inclusive = true } } },
+                // a restore skips onboarding, so this is the only place a restored install is asked for notifications
+                onRestored = {
+                    val needsAsk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    if (needsAsk) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) else toMain()
+                },
             )
         }
         onboardingGraph(nav, lock)

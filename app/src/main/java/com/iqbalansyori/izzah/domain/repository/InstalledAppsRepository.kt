@@ -15,7 +15,7 @@ val SUGGESTED_PACKAGES = listOf(
     "com.facebook.katana", "com.facebook.lite",
     "com.google.android.youtube",
     "com.zhiliaoapp.musically", "com.zhiliaoapp.musically.go", "com.ss.android.ugc.trill",
-    "com.twitter.android", "com.twitter.android.lite",
+    "com.twitter.android",
     "com.snapchat.android", "com.reddit.frontpage", "com.pinterest", "com.tumblr",
     "org.telegram.messenger", "org.telegram.messenger.web",
     "video.like", "com.kwai.video", "com.kwai.bulldog", "sg.bigo.live", "tv.twitch.android.app",
