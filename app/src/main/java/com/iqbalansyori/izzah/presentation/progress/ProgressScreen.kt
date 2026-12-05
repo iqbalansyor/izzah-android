@@ -57,7 +57,7 @@ fun ProgressScreen(state: ProgressState, onAction: (ProgressAction) -> Unit) {
         Text(stringResource(R.string.progress_title), style = IzzahType.outfit(26.sp, FontWeight.Bold, tracking = -.02f))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("${state.kept}", style = IzzahType.outfit(64.sp, FontWeight.ExtraBold, tracking = -.05f, lineHeight = 1f))
+                Text("${state.streak}", style = IzzahType.outfit(64.sp, FontWeight.ExtraBold, tracking = -.05f, lineHeight = 1f))
                 Text(
                     stringResource(R.string.progress_of_target, state.target),
                     Modifier.padding(bottom = 8.dp),

@@ -33,6 +33,7 @@ class ProgressViewModel(
         val done = events.filter { it.completed }
         ProgressState(
             kept = j.kept,
+            streak = j.streak,
             target = j.target,
             dayCount = j.dayCount,
             slips = j.slips,

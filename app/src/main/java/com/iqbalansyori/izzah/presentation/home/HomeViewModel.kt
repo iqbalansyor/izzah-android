@@ -43,6 +43,9 @@ class HomeViewModel(
         HomeState(
             today = j.days.lastOrNull()?.date,
             kept = j.kept,
+            streak = j.streak,
+            longest = j.longest,
+            slippedToday = j.slippedToday,
             target = j.target,
             bars = DayMath.homeBars(j),
             prayersToday = done,

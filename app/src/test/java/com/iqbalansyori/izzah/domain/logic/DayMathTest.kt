@@ -37,7 +37,36 @@ class DayMathTest {
         val j = DayMath.journey(start, today, slipDays.associateWith { DayLog(it, slip = true) }, emptySet(), 90)
         assertThat(j.dayCount).isEqualTo(45)
         assertThat(j.kept).isEqualTo(42)
-        assertThat(j.percent).isEqualTo(47)
+        assertThat(j.streak).isEqualTo(6)
+        assertThat(j.longest).isEqualTo(16)
+        assertThat(j.percent).isEqualTo(7)
+    }
+
+    @Test
+    fun `a slip today resets the streak to 0 and keeps the total`() {
+        val today = start.plus(9, DateTimeUnit.DAY)
+        val j = DayMath.journey(start, today, logs(DayLog(today, slip = true)), emptySet(), 30)
+        assertThat(j.streak).isEqualTo(0)
+        assertThat(j.slippedToday).isEqualTo(true)
+        assertThat(j.kept).isEqualTo(9)
+        assertThat(j.longest).isEqualTo(9)
+        assertThat(j.percent).isEqualTo(0)
+    }
+
+    @Test
+    fun `streak counts only the days after the last slip, today included`() {
+        val slip = start.plus(2, DateTimeUnit.DAY)
+        val j = DayMath.journey(start, start.plus(5, DateTimeUnit.DAY), logs(DayLog(slip, slip = true)), emptySet(), 30)
+        assertThat(j.streak).isEqualTo(3)
+        assertThat(j.slippedToday).isEqualTo(false)
+    }
+
+    @Test
+    fun `no slips means the streak equals the total`() {
+        val j = DayMath.journey(start, start.plus(11, DateTimeUnit.DAY), emptyMap(), emptySet(), 30)
+        assertThat(j.streak).isEqualTo(12)
+        assertThat(j.longest).isEqualTo(12)
+        assertThat(j.kept).isEqualTo(12)
     }
 
     @Test

@@ -88,7 +88,8 @@ fun HomeScreen(state: HomeState, onAction: (HomeAction) -> Unit, nav: HomeNav) {
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
         Header(state, formats, nav.onSettings)
-        Hero(state.kept, formats.clock(clock))
+        Hero(state.streak, formats.clock(clock))
+        StreakStats(state)
         Shortcuts(nav)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             DayBars(state.bars, state.selected, { onAction(HomeAction.TapBar(it)) }, Modifier.padding(start = 20.dp))
@@ -97,13 +98,13 @@ fun HomeScreen(state: HomeState, onAction: (HomeAction) -> Unit, nav: HomeNav) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
-                Text(stringResource(R.string.home_bars_caption, state.kept, state.target), style = IzzahType.outfit(15.sp, FontWeight.SemiBold))
+                Text(stringResource(R.string.home_bars_caption, minOf(state.streak, state.target), state.target), style = IzzahType.outfit(15.sp, FontWeight.SemiBold))
                 Text(stringResource(R.string.home_bars_hint), style = IzzahType.outfit(13.5.sp, FontWeight.Normal), color = IzzahColors.Meta)
             }
         }
         Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             PrayerCard(state, formats, Modifier.weight(1f), nav.onSholat)
-            DzikirCard(state.morning, Modifier.weight(1f), nav.onDzikir)
+            DzikirCard(Modifier.weight(1f), nav.onDzikir)
         }
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = nav.onMulaiLagi).padding(horizontal = 24.dp),
@@ -146,7 +147,7 @@ private fun Header(state: HomeState, formats: LocaleFormats, onSettings: () -> U
 }
 
 @Composable
-private fun Hero(kept: Int, clock: String) {
+private fun Hero(streak: Int, clock: String) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             stringResource(R.string.home_hero_label).uppercase(),
@@ -154,8 +155,8 @@ private fun Hero(kept: Int, clock: String) {
             color = IzzahColors.TextSecondary,
         )
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("$kept", style = IzzahType.outfit(112.sp, FontWeight.ExtraBold, tracking = -.06f, lineHeight = 1f))
-            Text(pluralStringResource(R.plurals.home_hero_unit, kept), Modifier.padding(bottom = 18.dp), style = IzzahType.outfit(30.sp, FontWeight.Bold))
+            Text("$streak", style = IzzahType.outfit(112.sp, FontWeight.ExtraBold, tracking = -.06f, lineHeight = 1f))
+            Text(pluralStringResource(R.plurals.home_hero_unit, streak), Modifier.padding(bottom = 18.dp), style = IzzahType.outfit(30.sp, FontWeight.Bold))
         }
         Row(
             Modifier.border(1.dp, IzzahColors.Text.copy(alpha = .16f), androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
@@ -166,6 +167,36 @@ private fun Hero(kept: Int, clock: String) {
             Box(Modifier.size(8.dp).clip(CircleShape).background(IzzahColors.Blue))
             Text(stringResource(R.string.home_today_clock, clock), style = IzzahType.outfit(16.sp, FontWeight.SemiBold))
         }
+    }
+}
+
+@Composable
+private fun StreakStats(state: HomeState) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (state.slippedToday) {
+            Text(
+                stringResource(R.string.home_slip_today_note, state.kept),
+                Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                style = IzzahType.outfit(14.sp, FontWeight.Medium, lineHeight = 1.45f),
+                color = IzzahColors.TextSecondary,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatTile(state.longest, R.string.home_stat_longest, Modifier.weight(1f))
+            StatTile(state.kept, R.string.home_stat_total, Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun StatTile(value: Int, label: Int, modifier: Modifier) {
+    Column(
+        modifier.clip(IzzahShapes.Button).background(IzzahColors.Card).border(1.dp, IzzahColors.Border, IzzahShapes.Button).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Text("$value", style = IzzahType.outfit(24.sp, FontWeight.ExtraBold, tracking = -.02f, lineHeight = 1.1f))
+        Text(stringResource(label), style = IzzahType.outfit(12.5.sp, FontWeight.Medium), color = IzzahColors.Meta)
     }
 }
 
@@ -242,16 +273,16 @@ private fun PrayerCard(state: HomeState, formats: LocaleFormats, modifier: Modif
 }
 
 @Composable
-private fun DzikirCard(morning: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun DzikirCard(modifier: Modifier, onClick: () -> Unit) {
     CardBase(modifier, onClick) {
         Text(
             stringResource(R.string.home_dzikir_tag).uppercase(),
             style = IzzahType.outfit(12.sp, FontWeight.SemiBold, tracking = .08f),
             color = IzzahColors.Meta,
         )
-        Text(stringResource(R.string.home_dzikir_arabic), style = IzzahType.arabic(22.sp), color = IzzahColors.Lavender)
+        Text(stringResource(R.string.dzikir_1), style = IzzahType.arabic(22.sp), color = IzzahColors.Lavender)
         Text(
-            stringResource(if (morning) R.string.home_dzikir_card_morning else R.string.home_dzikir_card),
+            stringResource(R.string.home_dzikir_card),
             style = IzzahType.outfit(17.sp, FontWeight.SemiBold, lineHeight = 1.2f),
         )
     }

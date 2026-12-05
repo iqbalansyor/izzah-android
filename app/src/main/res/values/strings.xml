@@ -22,7 +22,7 @@
     <string name="niat_opt_selfrespect">Self-respect</string>
     <string name="niat_note">Saved only on your phone.</string>
     <string name="target_title">Choose your first goal</string>
-    <string name="target_subtitle">We count your porn-free days. A slip doesn\'t erase the count.</string>
+    <string name="target_subtitle">Your streak counts days in a row. A slip restarts it, but your total clean days are never erased.</string>
     <string name="target_7_title">One week</string>
     <string name="target_7_desc">A first step</string>
     <string name="target_30_title">One month</string>
@@ -64,7 +64,7 @@
     <string name="notif_preview_body">Time for Asr. A moment for yourself.</string>
     <string name="notif_opt_prayer">Prayer reminders</string>
     <string name="notif_opt_prayer_desc">All five prayers, neutral wording</string>
-    <string name="notif_opt_dzikir">Morning &amp; evening dhikr</string>
+    <string name="notif_opt_dzikir">Dhikr reminders</string>
     <string name="notif_opt_dzikir_desc">After Fajr and Asr</string>
     <string name="notif_opt_checkin">Evening check-in</string>
     <string name="notif_opt_checkin_desc">At %1$s, before the hard hours</string>
@@ -81,6 +81,9 @@
     <string name="home_greeting">Assalamu’alaikum</string>
     <string name="home_date_line">%1$s · %2$s</string>
     <string name="home_hero_label">Porn-free for</string>
+    <string name="home_stat_longest">Longest streak</string>
+    <string name="home_stat_total">Total clean days</string>
+    <string name="home_slip_today_note">Starts again tomorrow. Your %1$d clean days are still saved.</string>
     <plurals name="home_hero_unit">
         <item quantity="one">day</item>
         <item quantity="other">days</item>
@@ -96,9 +99,8 @@
     <string name="home_next_prayer">%1$s · %2$s</string>
     <string name="home_prayers_complete">Alhamdulillah, all done</string>
     <string name="home_prayer_set_location">Tap to set your location</string>
-    <string name="home_dzikir_tag">Al-Ma’thurat · 7 min</string>
-    <string name="home_dzikir_card">Today\'s evening dhikr</string>
-    <string name="home_dzikir_card_morning">Today\'s morning dhikr</string>
+    <string name="home_dzikir_tag">Dhikr after prayer · 99×</string>
+    <string name="home_dzikir_card">Subhanallah, Alhamdulillah, Allahu Akbar</string>
     <string name="home_slip_prompt">Slipped? Make tawbah and start again today. Allah is Most Forgiving.</string>
     <string name="home_slip_cta">Begin again →</string>
     <string name="avatar_cd">Open settings</string>
@@ -116,7 +118,7 @@
         <item quantity="one">Pause · %1$d second</item>
         <item quantity="other">Pause · %1$d seconds</item>
     </plurals>
-    <string name="jeda_reminder">%1$d porn-free days so far. This urge will pass. Allah is with the patient.</string>
+    <string name="jeda_reminder">%1$d porn-free days in total. This urge will pass. Allah is with the patient.</string>
     <string name="jeda_inhale">Breathe in…</string>
     <string name="jeda_exhale">Breathe out…</string>
     <string name="jeda_translit">Astaghfirullāh al-‘aẓīm · breath %1$d</string>
@@ -158,6 +160,7 @@
     <string name="prayer_maghrib">Maghrib</string>
     <string name="prayer_isha">Isha</string>
     <string name="dzikir_title">Dhikr after prayer</string>
+    <string name="dzikir_subtitle">Say each phrase 33 times. Tap once for every count.</string>
     <string name="dzikir_hint">of 33 · tap</string>
     <string name="dzikir_done">done · 99</string>
     <string name="dzikir_footer">A gentle vibration every 33. You can also use the volume buttons.</string>
@@ -178,7 +181,7 @@
     <string name="jurnal_entry_meta">%1$s · %2$s</string>
     <string name="jurnal_empty">No entries yet. Your first one will show up here.</string>
     <string name="mulai_title">A slip isn\'t the end. Make tawbah and begin again.</string>
-    <string name="mulai_body">Your %1$d porn-free days still count. One slip doesn\'t undo them.</string>
+    <string name="mulai_body">Your %1$d porn-free days are still saved. Your streak starts again today, and that is okay.</string>
     <string name="mulai_step_1">Istighfar</string>
     <string name="mulai_step_1_desc">Astaghfirullāh, 3×</string>
     <string name="mulai_step_2">Wudu &amp; the prayer of repentance</string>

@@ -99,6 +99,13 @@ fun DzikirScreen(state: DzikirState, onTap: () -> Unit, onReset: () -> Unit, onB
                 )
             }
         }
+        Text(
+            stringResource(R.string.dzikir_subtitle),
+            Modifier.widthIn(max = 300.dp),
+            style = IzzahType.outfit(14.sp, FontWeight.Normal, lineHeight = 1.45f),
+            color = IzzahColors.TextSecondary,
+            textAlign = TextAlign.Center,
+        )
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(current.arabic), style = IzzahType.arabic(44.sp).copy(lineHeight = 57.sp), textAlign = TextAlign.Center)
             Text(stringResource(current.translit), style = IzzahType.outfit(18.sp, FontWeight.SemiBold))

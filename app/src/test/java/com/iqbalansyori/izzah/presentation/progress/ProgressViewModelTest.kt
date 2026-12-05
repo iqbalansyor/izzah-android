@@ -64,7 +64,8 @@ class ProgressViewModelTest {
             assertThat(s.kept).isEqualTo(13)
             assertThat(s.slips).isEqualTo(1)
             assertThat(s.dayCount).isEqualTo(14)
-            assertThat(s.percent).isEqualTo(43)
+            assertThat(s.streak).isEqualTo(9)
+            assertThat(s.percent).isEqualTo(30)
             assertThat(s.grid.size).isEqualTo(30)
             assertThat(s.checkinDays).isEqualTo(7)
         }

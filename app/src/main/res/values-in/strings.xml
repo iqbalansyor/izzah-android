@@ -22,7 +22,7 @@
     <string name="niat_opt_selfrespect">Harga diri</string>
     <string name="niat_note">Tersimpan hanya di HP-mu.</string>
     <string name="target_title">Pilih target pertamamu</string>
-    <string name="target_subtitle">Kami menghitung hari porn-free kamu. Terpeleset tidak menghapus hitungan.</string>
+    <string name="target_subtitle">Streak menghitung hari berturut-turut. Terpeleset mengulang streak, tapi total hari bersihmu tidak pernah terhapus.</string>
     <string name="target_7_title">Satu minggu</string>
     <string name="target_7_desc">Langkah pertama</string>
     <string name="target_30_title">Satu bulan</string>
@@ -64,7 +64,7 @@
     <string name="notif_preview_body">Waktunya Ashar. Sejenak untuk dirimu.</string>
     <string name="notif_opt_prayer">Pengingat sholat</string>
     <string name="notif_opt_prayer_desc">Lima waktu, isi netral</string>
-    <string name="notif_opt_dzikir">Dzikir pagi &amp; petang</string>
+    <string name="notif_opt_dzikir">Pengingat dzikir</string>
     <string name="notif_opt_dzikir_desc">Setelah Subuh dan Ashar</string>
     <string name="notif_opt_checkin">Check-in malam</string>
     <string name="notif_opt_checkin_desc">Pukul %1$s, sebelum jam rawan</string>
@@ -81,6 +81,9 @@
     <string name="home_greeting">Assalamu’alaikum</string>
     <string name="home_date_line">%1$s · %2$s</string>
     <string name="home_hero_label">Porn-free selama</string>
+    <string name="home_stat_longest">Streak terpanjang</string>
+    <string name="home_stat_total">Total hari bersih</string>
+    <string name="home_slip_today_note">Mulai lagi besok. %1$d hari bersihmu tetap tersimpan.</string>
     <plurals name="home_hero_unit">
         <item quantity="one">hari</item>
         <item quantity="other">hari</item>
@@ -96,9 +99,8 @@
     <string name="home_next_prayer">%1$s · %2$s</string>
     <string name="home_prayers_complete">Alhamdulillah, lengkap</string>
     <string name="home_prayer_set_location">Ketuk untuk atur lokasi</string>
-    <string name="home_dzikir_tag">Al-Ma’tsurat · 7 mnt</string>
-    <string name="home_dzikir_card">Dzikir petang hari ini</string>
-    <string name="home_dzikir_card_morning">Dzikir pagi hari ini</string>
+    <string name="home_dzikir_tag">Dzikir setelah sholat · 99×</string>
+    <string name="home_dzikir_card">Subhanallah, Alhamdulillah, Allahu Akbar</string>
     <string name="home_slip_prompt">Terpeleset? Itu bisa terjadi. Bertaubatlah dan mulai lagi hari ini. Allah Maha Pengampun.</string>
     <string name="home_slip_cta">Mulai lagi →</string>
     <string name="avatar_cd">Buka pengaturan</string>
@@ -116,7 +118,7 @@
         <item quantity="one">Jeda · %1$d detik</item>
         <item quantity="other">Jeda · %1$d detik</item>
     </plurals>
-    <string name="jeda_reminder">%1$d hari porn-free sejauh ini. Dorongan ini akan lewat. Allah bersama orang-orang yang sabar.</string>
+    <string name="jeda_reminder">Total %1$d hari porn-free. Dorongan ini akan lewat. Allah bersama orang-orang yang sabar.</string>
     <string name="jeda_inhale">Tarik napas…</string>
     <string name="jeda_exhale">Hembuskan…</string>
     <string name="jeda_translit">Astaghfirullāh al-‘aẓīm · napas ke-%1$d</string>
@@ -158,6 +160,7 @@
     <string name="prayer_maghrib">Maghrib</string>
     <string name="prayer_isha">Isya</string>
     <string name="dzikir_title">Dzikir setelah sholat</string>
+    <string name="dzikir_subtitle">Ucapkan tiap kalimat 33 kali. Ketuk sekali untuk setiap hitungan.</string>
     <string name="dzikir_hint">dari 33 · ketuk</string>
     <string name="dzikir_done">selesai · 99</string>
     <string name="dzikir_footer">Getar halus setiap 33. Bisa juga pakai tombol volume.</string>
@@ -178,7 +181,7 @@
     <string name="jurnal_entry_meta">%1$s · %2$s</string>
     <string name="jurnal_empty">Belum ada catatan. Tulisan pertamamu akan muncul di sini.</string>
     <string name="mulai_title">Terpeleset bukan akhir. Bertaubatlah dan mulai lagi.</string>
-    <string name="mulai_body">%1$d hari porn-free kamu tetap tercatat. Satu kali terpeleset tidak menghapusnya.</string>
+    <string name="mulai_body">%1$d hari porn-free kamu tetap tersimpan. Streak mulai lagi dari hari ini, dan itu tidak apa-apa.</string>
     <string name="mulai_step_1">Istighfar</string>
     <string name="mulai_step_1_desc">Astaghfirullāh, 3×</string>
     <string name="mulai_step_2">Wudhu &amp; sholat taubat</string>

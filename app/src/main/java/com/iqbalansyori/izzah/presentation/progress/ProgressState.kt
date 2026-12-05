@@ -6,6 +6,7 @@ import com.iqbalansyori.izzah.presentation.home.DayUi
 
 data class ProgressState(
     val kept: Int = 0,
+    val streak: Int = 0,
     val target: Int = 90,
     val dayCount: Int = 0,
     val slips: Int = 0,

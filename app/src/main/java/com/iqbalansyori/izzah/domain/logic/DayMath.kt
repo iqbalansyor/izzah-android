@@ -26,8 +26,19 @@ data class Bar(val heightDp: Int, val kind: BarKind, val day: DayStat?)
 data class Journey(val days: List<DayStat>, val target: Int) {
     val dayCount get() = days.size
     val slips get() = days.count { it.slip }
+    // total clean days: a slip removes only its own day, so this never resets
     val kept get() = dayCount - slips
-    val percent get() = minOf(100, (kept * 100.0 / target).roundToInt())
+    // consecutive clean days up to today; a slip today makes it 0
+    val streak get() = days.takeLastWhile { !it.slip }.size
+    val longest: Int
+        get() {
+            var best = 0
+            var run = 0
+            days.forEach { if (it.slip) run = 0 else best = maxOf(best, ++run) }
+            return best
+        }
+    val slippedToday get() = days.lastOrNull()?.slip == true
+    val percent get() = minOf(100, (streak * 100.0 / target).roundToInt())
     val prayerPercent get() = if (days.isEmpty()) 0 else (days.sumOf { it.prayersDone } * 100.0 / (days.size * 5)).roundToInt()
     val checkinDays get() = days.count { it.checkin }
 }
