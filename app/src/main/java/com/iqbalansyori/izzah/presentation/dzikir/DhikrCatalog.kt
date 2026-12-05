@@ -2,6 +2,7 @@ package com.iqbalansyori.izzah.presentation.dzikir
 
 import androidx.annotation.StringRes
 import com.iqbalansyori.izzah.R
+import kotlinx.datetime.LocalTime
 
 enum class DhikrSession { MORNING, EVENING }
 
@@ -24,5 +25,7 @@ object DhikrCatalog {
 
     fun items(session: DhikrSession): List<DhikrItem> = placeholder
 
-    fun suggested(hour: Int): DhikrSession = if (hour in 3..14) DhikrSession.MORNING else DhikrSession.EVENING
+    // evening starts at Asr; without a location we assume 15:00
+    fun suggested(now: LocalTime, asr: LocalTime?): DhikrSession =
+        if (now < (asr ?: LocalTime(15, 0))) DhikrSession.MORNING else DhikrSession.EVENING
 }

@@ -5,6 +5,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK
 import com.iqbalansyori.izzah.data.prayer.CityCatalog
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrHubViewModel
 import com.iqbalansyori.izzah.presentation.dzikir.DhikrSession
 import com.iqbalansyori.izzah.presentation.dzikir.DhikrSessionViewModel
 import com.iqbalansyori.izzah.presentation.dzikir.DzikirViewModel
@@ -30,10 +31,11 @@ import org.koin.dsl.module
 
 val viewModelModule = module {
     viewModel { UnlockViewModel(get(), get(), get()) }
-    viewModel { HomeViewModel(get(), get(), get(), get()) }
+    viewModel { HomeViewModel(get(), get(), get(), get(), get()) }
     viewModel { ProgressViewModel(get(), get(), get(), get(), get()) }
     viewModel { JedaViewModel(get(), get()) }
     viewModel { DzikirViewModel() }
+    viewModel { DhikrHubViewModel(get(), get(), get()) }
     viewModel { (session: DhikrSession) -> DhikrSessionViewModel(session, get(), get()) }
     viewModel { JurnalViewModel(get()) }
     viewModel { MulaiViewModel(get()) }

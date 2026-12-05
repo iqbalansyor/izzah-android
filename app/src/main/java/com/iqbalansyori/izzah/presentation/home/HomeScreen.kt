@@ -53,6 +53,8 @@ import com.iqbalansyori.izzah.designsystem.theme.IzzahType
 import com.iqbalansyori.izzah.domain.TimeSource
 import com.iqbalansyori.izzah.domain.localNow
 import com.iqbalansyori.izzah.domain.model.Prayer
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrCatalog
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrSession
 import com.iqbalansyori.izzah.presentation.common.hijriLabel
 import com.iqbalansyori.izzah.presentation.common.label
 import kotlinx.coroutines.delay
@@ -62,6 +64,7 @@ import org.koin.compose.koinInject
 data class HomeNav(
     val onDzikir: () -> Unit,
     val onDhikrHub: () -> Unit,
+    val onDhikrSession: (DhikrSession) -> Unit,
     val onSholat: () -> Unit,
     val onJurnal: () -> Unit,
     val onDoa: () -> Unit,
@@ -106,7 +109,7 @@ fun HomeScreen(state: HomeState, onAction: (HomeAction) -> Unit, nav: HomeNav) {
         }
         Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             PrayerCard(state, formats, Modifier.weight(1f), nav.onSholat)
-            DzikirCard(Modifier.weight(1f), nav.onDzikir)
+            DzikirCard(state, Modifier.weight(1f)) { nav.onDhikrSession(state.dhikrSession) }
         }
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = nav.onMulaiLagi).padding(horizontal = 24.dp),
@@ -270,17 +273,25 @@ private fun PrayerCard(state: HomeState, formats: LocaleFormats, modifier: Modif
 }
 
 @Composable
-private fun DzikirCard(modifier: Modifier, onClick: () -> Unit) {
+private fun DzikirCard(state: HomeState, modifier: Modifier, onClick: () -> Unit) {
+    val morning = state.dhikrSession == DhikrSession.MORNING
     CardBase(modifier, onClick) {
         Text(
-            stringResource(R.string.home_dzikir_tag).uppercase(),
+            stringResource(if (morning) R.string.dhikr_morning_title else R.string.dhikr_evening_title).uppercase(),
             style = IzzahType.outfit(12.sp, FontWeight.SemiBold, tracking = .08f),
             color = IzzahColors.Meta,
         )
-        Text(stringResource(R.string.dzikir_1), style = IzzahType.arabic(22.sp), color = IzzahColors.Lavender)
+        Text(stringResource(DhikrCatalog.items(state.dhikrSession).first().arabic), style = IzzahType.arabic(22.sp), color = IzzahColors.Lavender)
         Text(
-            stringResource(R.string.home_dzikir_card),
-            style = IzzahType.outfit(17.sp, FontWeight.SemiBold, lineHeight = 1.2f),
+            stringResource(
+                when {
+                    state.dhikrDone -> R.string.dhikr_done_today
+                    morning -> R.string.dhikr_morning_desc
+                    else -> R.string.dhikr_evening_desc
+                },
+            ),
+            style = IzzahType.outfit(15.sp, FontWeight.SemiBold, lineHeight = 1.2f),
+            color = if (state.dhikrDone) IzzahColors.Lavender else IzzahColors.Text,
         )
     }
 }

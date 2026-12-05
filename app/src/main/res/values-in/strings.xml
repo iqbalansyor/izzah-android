@@ -99,8 +99,6 @@
     <string name="home_next_prayer">%1$s · %2$s</string>
     <string name="home_prayers_complete">Alhamdulillah, lengkap</string>
     <string name="home_prayer_set_location">Ketuk untuk atur lokasi</string>
-    <string name="home_dzikir_tag">Dzikir setelah sholat · 99×</string>
-    <string name="home_dzikir_card">Subhanallah, Alhamdulillah, Allahu Akbar</string>
     <string name="home_slip_prompt">Terpeleset? Itu bisa terjadi. Bertaubatlah dan mulai lagi hari ini. Allah Maha Pengampun.</string>
     <string name="home_slip_cta">Mulai lagi →</string>
     <string name="avatar_cd">Buka pengaturan</string>

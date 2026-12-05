@@ -10,6 +10,7 @@ import com.iqbalansyori.izzah.testing.MainDispatcherExtension
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
@@ -56,9 +57,9 @@ class DhikrSessionViewModelTest {
 
     @Test
     fun `suggested session follows the hour`() {
-        assertThat(DhikrCatalog.suggested(7)).isEqualTo(DhikrSession.MORNING)
-        assertThat(DhikrCatalog.suggested(16)).isEqualTo(DhikrSession.EVENING)
-        assertThat(DhikrCatalog.suggested(1)).isEqualTo(DhikrSession.EVENING)
+        assertThat(DhikrCatalog.suggested(LocalTime(7, 0), LocalTime(15, 10))).isEqualTo(DhikrSession.MORNING)
+        assertThat(DhikrCatalog.suggested(LocalTime(15, 30), LocalTime(15, 10))).isEqualTo(DhikrSession.EVENING)
+        assertThat(DhikrCatalog.suggested(LocalTime(14, 30), null)).isEqualTo(DhikrSession.MORNING)
         assertThat(vm.state.value.finished).isFalse()
     }
 

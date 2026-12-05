@@ -99,8 +99,6 @@
     <string name="home_next_prayer">%1$s · %2$s</string>
     <string name="home_prayers_complete">Alhamdulillah, all done</string>
     <string name="home_prayer_set_location">Tap to set your location</string>
-    <string name="home_dzikir_tag">Dhikr after prayer · 99×</string>
-    <string name="home_dzikir_card">Subhanallah, Alhamdulillah, Allahu Akbar</string>
     <string name="home_slip_prompt">Slipped? Make tawbah and start again today. Allah is Most Forgiving.</string>
     <string name="home_slip_cta">Begin again →</string>
     <string name="avatar_cd">Open settings</string>

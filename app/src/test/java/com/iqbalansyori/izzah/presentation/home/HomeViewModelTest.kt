@@ -23,6 +23,8 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.plus
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrSession
+import com.iqbalansyori.izzah.testing.FakeSettingsRepository
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
 
@@ -45,10 +47,11 @@ class HomeViewModelTest {
 
     private val journeys = FakeJourneyRepository(journey(14, slips = setOf(5)))
     private val journal = FakeJournalRepository()
+    private val settings = FakeSettingsRepository()
     private val prayers = FakePrayerTimesRepository(
         mapOf(Prayer.FAJR to LocalTime(4, 10), Prayer.DHUHR to LocalTime(11, 40), Prayer.ASR to LocalTime(15, 0), Prayer.MAGHRIB to LocalTime(17, 50), Prayer.ISHA to LocalTime(19, 0)),
     )
-    private fun vm() = HomeViewModel(journeys, journal, prayers, time)
+    private fun vm() = HomeViewModel(journeys, journal, prayers, settings, time)
 
     @Test
     fun `state reflects the journey`() = runTest {
@@ -120,9 +123,18 @@ class HomeViewModelTest {
 
     @Test
     fun `morning before asr and evening after`() = runTest {
-        vm().state.test { assertThat(expectMostRecentItem().morning).isEqualTo(true) } // 12:00 WIB
+        vm().state.test { assertThat(expectMostRecentItem().dhikrSession).isEqualTo(DhikrSession.MORNING) } // 12:00 WIB
         time.advanceTo(Instant.parse("2026-10-14T09:00:00Z")) // 16:00 WIB
-        vm().state.test { assertThat(expectMostRecentItem().morning).isEqualTo(false) }
+        vm().state.test { assertThat(expectMostRecentItem().dhikrSession).isEqualTo(DhikrSession.EVENING) }
+    }
+
+    @Test
+    fun `dhikr card shows done only for today's session`() = runTest {
+        vm().state.test { assertThat(expectMostRecentItem().dhikrDone).isEqualTo(false) }
+        settings.update { it.copy(dhikrMorningDone = LocalDate(2026, 10, 14)) }
+        vm().state.test { assertThat(expectMostRecentItem().dhikrDone).isEqualTo(true) }
+        settings.update { it.copy(dhikrMorningDone = LocalDate(2026, 10, 13)) }
+        vm().state.test { assertThat(expectMostRecentItem().dhikrDone).isEqualTo(false) }
     }
 
     @Test

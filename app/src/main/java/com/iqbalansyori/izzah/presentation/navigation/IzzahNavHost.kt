@@ -32,7 +32,7 @@ import com.iqbalansyori.izzah.domain.repository.SettingsRepository
 import com.iqbalansyori.izzah.designsystem.component.TabDest
 import com.iqbalansyori.izzah.presentation.data.DataRoot
 import com.iqbalansyori.izzah.presentation.doa.DoaScreen
-import com.iqbalansyori.izzah.presentation.dzikir.DhikrCatalog
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrHubViewModel
 import com.iqbalansyori.izzah.presentation.dzikir.DhikrHubScreen
 import com.iqbalansyori.izzah.presentation.dzikir.DhikrSessionRoot
 import com.iqbalansyori.izzah.presentation.dzikir.DzikirRoot
@@ -62,6 +62,7 @@ import com.iqbalansyori.izzah.domain.model.Settings
 import com.iqbalansyori.izzah.domain.today
 import com.iqbalansyori.izzah.presentation.dzikir.DhikrSession
 import kotlinx.datetime.toLocalDateTime
+import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
 @Composable
@@ -140,6 +141,7 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
                         HomeNav(
                             onDzikir = { nav.navigate(DzikirRoute) },
                             onDhikrHub = { nav.navigate(DhikrHubRoute) },
+                            onDhikrSession = { nav.navigate(DhikrSessionRoute(it)) },
                             onSholat = { nav.navigate(SholatRoute) },
                             onJurnal = { nav.navigate(JurnalRoute) },
                             onDoa = { nav.navigate(DoaRoute) },
@@ -167,15 +169,11 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
         }
         composable<SholatRoute> { SholatRoot(onBack = { nav.popBackStack() }) }
         composable<DhikrHubRoute> {
-            val time = koinInject<TimeSource>()
-            val settings by koinInject<SettingsRepository>().settings.collectAsStateWithLifecycle(Settings())
-            val today = time.today()
+            val hub = koinViewModel<DhikrHubViewModel>()
+            val state by hub.state.collectAsStateWithLifecycle()
             DhikrHubScreen(
-                suggested = DhikrCatalog.suggested(time.now().toLocalDateTime(time.zone).hour),
-                doneToday = setOfNotNull(
-                    DhikrSession.MORNING.takeIf { settings.dhikrMorningDone == today },
-                    DhikrSession.EVENING.takeIf { settings.dhikrEveningDone == today },
-                ),
+                suggested = state.suggested,
+                doneToday = state.doneToday,
                 onSession = { nav.navigate(DhikrSessionRoute(it)) },
                 onAfterPrayer = { nav.navigate(DzikirRoute) },
                 onBack = { nav.popBackStack() },

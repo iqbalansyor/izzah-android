@@ -10,6 +10,10 @@ import com.iqbalansyori.izzah.domain.model.Prayer
 import com.iqbalansyori.izzah.domain.repository.JournalRepository
 import com.iqbalansyori.izzah.domain.repository.JourneyRepository
 import com.iqbalansyori.izzah.domain.repository.PrayerTimesRepository
+import com.iqbalansyori.izzah.domain.repository.SettingsRepository
+import com.iqbalansyori.izzah.domain.today
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrCatalog
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrSession
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -24,6 +28,7 @@ class HomeViewModel(
     journey: JourneyRepository,
     journal: JournalRepository,
     prayers: PrayerTimesRepository,
+    settings: SettingsRepository,
     private val time: TimeSource,
 ) : ViewModel() {
     private val selected = MutableStateFlow<Int?>(null)
@@ -36,10 +41,11 @@ class HomeViewModel(
         }
     }
 
-    private val base = combine(journey.observeJourney(), journey.observeToday(), prayers.observeToday(), minute) { j, today, times, _ ->
+    private val base = combine(journey.observeJourney(), journey.observeToday(), prayers.observeToday(), settings.settings, minute) { j, today, times, s, _ ->
         val done = today.prayers
         val next = Prayer.entries.firstOrNull { it !in done }?.let { it to times?.get(it) }
-        val asr = times?.get(Prayer.ASR) ?: FALLBACK_ASR
+        val session = DhikrCatalog.suggested(time.localNow().time, times?.get(Prayer.ASR))
+        val doneOn = if (session == DhikrSession.MORNING) s.dhikrMorningDone else s.dhikrEveningDone
         HomeState(
             today = j.days.lastOrNull()?.date,
             kept = j.kept,
@@ -50,7 +56,8 @@ class HomeViewModel(
             bars = DayMath.homeBars(j),
             prayersToday = done,
             nextPrayer = next,
-            morning = time.localNow().time < asr,
+            dhikrSession = session,
+            dhikrDone = doneOn == time.today(),
         )
     }
 
@@ -72,9 +79,5 @@ class HomeViewModel(
             }
             HomeAction.CloseSheet -> selected.value = null
         }
-    }
-
-    private companion object {
-        val FALLBACK_ASR = LocalTime(15, 0)
     }
 }

@@ -113,8 +113,6 @@ s("home_prayer_card", "Beranda", "Sholat hari ini · {done}/5", "Today's prayers
 s("home_next_prayer", "Beranda", "{prayer} · {time}", "{prayer} · {time}")
 s("home_prayers_complete", "Beranda", "Alhamdulillah, lengkap", "Alhamdulillah, all done")
 s("home_prayer_set_location", "Beranda", "Ketuk untuk atur lokasi", "Tap to set your location", "Shown on the prayer card while no location is set.", "NEW")
-s("home_dzikir_tag", "Beranda", "Dzikir setelah sholat · 99×", "Dhikr after prayer · 99×", "Card tag. The card opens the 33x counter, so it must not promise Al-Ma'thurat.", "NEW")
-s("home_dzikir_card", "Beranda", "Subhanallah, Alhamdulillah, Allahu Akbar", "Subhanallah, Alhamdulillah, Allahu Akbar", "Card title: what the counter walks through.", "NEW")
 s("home_slip_prompt", "Beranda", "Terpeleset? Itu bisa terjadi. Bertaubatlah dan mulai lagi hari ini. Allah Maha Pengampun.", "Slipped? Make tawbah and start again today. Allah is Most Forgiving.", "Plain-language pass: states the purpose directly. Needs native-speaker and ustadz review.", "NEW")
 s("home_slip_cta", "Beranda", "Mulai lagi →", "Begin again →")
 s("avatar_cd", "Beranda", "Buka pengaturan", "Open settings", "Content description for the avatar.", "NEW")
