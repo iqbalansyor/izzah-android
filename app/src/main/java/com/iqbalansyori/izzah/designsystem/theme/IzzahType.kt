@@ -19,10 +19,7 @@ object IzzahType {
         Font(R.font.outfit_extrabold, FontWeight.ExtraBold),
     )
 
-    val Amiri = FontFamily(
-        Font(R.font.amiri_regular, FontWeight.Normal),
-        Font(R.font.amiri_bold, FontWeight.Bold),
-    )
+    val Scheherazade = FontFamily(Font(R.font.scheherazade_new, FontWeight.Normal))
 
     // Outfit 400 reads too thin on the dark surfaces, so regular text is rendered one step heavier
     fun outfit(size: TextUnit, weight: FontWeight, tracking: Float = 0f, lineHeight: Float? = null) = TextStyle(
@@ -34,7 +31,7 @@ object IzzahType {
     )
 
     fun arabic(size: TextUnit, bold: Boolean = false) = TextStyle(
-        fontFamily = Amiri,
+        fontFamily = Scheherazade,
         fontSize = size,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         textDirection = TextDirection.Rtl,
