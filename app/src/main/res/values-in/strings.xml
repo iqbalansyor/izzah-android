@@ -361,4 +361,20 @@
     <string name="doa_1_meaning">“Aku berlindung kepada Allah dari setan yang terkutuk.”</string>
     <string name="doa_2_meaning">“Ya Allah, aku berlindung kepada-Mu dari keburukan pendengaranku, penglihatanku, lisanku, hatiku, dan syahwatku.” (HR Abu Dawud, Tirmidzi)</string>
     <string name="doa_3_meaning">“Wahai Yang membolak-balikkan hati, teguhkan hatiku di atas agama-Mu.” (HR Tirmidzi)</string>
+    <string name="dhikr_ayat_kursi_meaning">Tentang keesaan dan kekuasaan Allah</string>
+    <string name="dhikr_ikhlas_meaning">Tentang keesaan Allah</string>
+    <string name="dhikr_falaq_meaning">Berlindung kepada Allah dari berbagai keburukan</string>
+    <string name="dhikr_nas_meaning">Berlindung kepada Allah dari bisikan yang buruk</string>
+    <string name="dhikr_mulku_m_meaning">Memuji Allah di awal pagi dan memohon kebaikan hari ini</string>
+    <string name="dhikr_mulku_e_meaning">Memuji Allah di awal petang dan memohon kebaikan malam ini</string>
+    <string name="dhikr_bika_m_meaning">Mengakui bahwa hidup dan mati ada dalam kuasa Allah</string>
+    <string name="dhikr_bika_e_meaning">Mengakui bahwa hidup dan mati ada dalam kuasa Allah</string>
+    <string name="dhikr_istighfar_meaning">Memohon ampun dan mengakui dosa</string>
+    <string name="dhikr_saksi_m_meaning">Bersaksi atas keesaan Allah dan kerasulan Nabi Muhammad</string>
+    <string name="dhikr_saksi_e_meaning">Bersaksi atas keesaan Allah dan kerasulan Nabi Muhammad</string>
+    <string name="dhikr_bismillah_meaning">Berlindung dengan nama Allah dari segala bahaya</string>
+    <string name="dhikr_radhitu_meaning">Menyatakan ridha kepada Allah, Islam, dan Nabi Muhammad</string>
+    <string name="dhikr_yahayyu_meaning">Memohon pertolongan Allah dan perbaikan segala urusan</string>
+    <string name="dhikr_tasbih100_meaning">Menyucikan Allah dan memuji-Nya</string>
+    <string name="dhikr_kalimat_meaning">Berlindung dengan kalimat-kalimat Allah dari keburukan makhluk</string>
 </resources>

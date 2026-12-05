@@ -37,3 +37,6 @@ Open points for the verifier:
 
 ## Update 2: Arabic only
 Decision: no Indonesian/English meaning and no transliteration in the reader, so nothing depends on Rumaysho's own writing (no permission needed). Only the Arabic (Quran/hadith text) and a reference line (QS/HR) are shown. The Arabic itself still needs verification. Time-window question (evening from Asr vs Maghrib) is still open.
+
+## Update 3: one-line topic per dhikr
+Each dhikr shows a short topic line (ID+EN) written by us (e.g. "On the oneness of Allah"). It describes what the reading is about; it is not a translation and does not copy Rumaysho's "faedah". Needs ustadz review.

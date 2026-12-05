@@ -127,6 +127,7 @@ private fun ItemContent(state: DhikrSessionState, item: DhikrItem, onTap: () -> 
             val arabic = stringResource(item.arabic)
             val size = arabicSize(arabic.length)
             Text(arabic, Modifier.padding(top = 14.dp), style = IzzahType.arabic(size).copy(lineHeight = (size.value * 1.9f).sp), textAlign = TextAlign.Center)
+            Text(stringResource(item.topic), style = IzzahType.outfit(15.sp, FontWeight.Normal, lineHeight = 1.6f), color = IzzahColors.Meta, textAlign = TextAlign.Center)
         }
         Text(
             stringResource(item.source),
