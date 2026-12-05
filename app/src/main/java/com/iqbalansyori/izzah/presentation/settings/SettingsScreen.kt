@@ -71,10 +71,13 @@ fun SettingsScreen(state: SettingsUi, onAction: (SettingsAction) -> Unit, nav: S
             }
         }
         GroupList(stringResource(R.string.settings_group_privacy)) {
-            GroupRow(
-                stringResource(R.string.settings_pin_lock),
-                trailing = { IzzahSwitch(state.biometric) { onAction(SettingsAction.SetBiometric(it)) } },
-            )
+            GroupRow(stringResource(R.string.settings_pin_lock), value = stringResource(R.string.settings_pin_always_on))
+            if (state.biometricAvailable) {
+                GroupRow(
+                    stringResource(R.string.settings_fingerprint),
+                    trailing = { IzzahSwitch(state.biometric) { onAction(SettingsAction.SetBiometric(it)) } },
+                )
+            }
             GroupRow(stringResource(R.string.settings_disguise), value = stringResource(state.disguise.label), chevron = true, onClick = nav.onDisguise)
             GroupRow(
                 stringResource(R.string.settings_hide_recents),

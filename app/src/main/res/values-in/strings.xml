@@ -263,7 +263,9 @@
     <string name="settings_profile_title">Akun anonim</string>
     <string name="settings_profile_sub">Tanpa email · data hanya di HP ini</string>
     <string name="settings_group_privacy">Privasi</string>
-    <string name="settings_pin_lock">Kunci dengan PIN &amp; sidik jari</string>
+    <string name="settings_pin_lock">Kunci PIN</string>
+    <string name="settings_pin_always_on">Selalu aktif</string>
+    <string name="settings_fingerprint">Buka dengan sidik jari</string>
     <string name="settings_disguise">Ikon &amp; nama samaran</string>
     <string name="settings_hide_search">Sembunyikan dari pencarian HP</string>
     <string name="settings_hide_recents">Sembunyikan isi di layar Recent</string>

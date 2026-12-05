@@ -34,7 +34,7 @@ object IzzahColors {
     val InsightB = Color(0xFF07232F)
     val Destructive = Color(0xFFDF7F78)
     val JedaShadow = Color(0xFF5480C7).copy(alpha = .4f)
-    val BarSlip = Text.copy(alpha = .28f)
+    val BarSlip = Color(0xFFE48C9E).copy(alpha = .75f)
     val BarFuture = Text.copy(alpha = .14f)
 
     val PrimaryGradient get() = Brush.linearGradient(listOf(Lavender, Blue))
