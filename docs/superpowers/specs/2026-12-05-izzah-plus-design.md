@@ -7,8 +7,7 @@ Izzah is free and anonymous. Plus is an optional paid layer that gives deeper se
 
 ## Goals
 - A Plus subscription sold through Google Play Billing, fully client-side. No backend, no account, no server (decision: "without BE first").
-- Three Plus features in v1: trigger insights, guided program, full dua/dhikr library.
-- One light protection feature: automatic encrypted local backups.
+- Plus features in v1: disguise (headline feature), trigger insights, guided program, full dua/dhikr library, automatic encrypted local backups.
 - A single entitlement gate so every feature can be locked or unlocked in one place.
 
 ## Non-goals
@@ -18,7 +17,7 @@ Izzah is free and anonymous. Plus is an optional paid layer that gives deeper se
 - Ads, trials that auto-charge, or any urgency pressure.
 
 ## Anti-goals
-- Locking anything that a person in an urge needs: streak, Jeda, journal, morning/evening dhikr, reminders, PIN lock, existing disguise launchers, manual backup/restore. These stay free forever.
+- Locking anything that a person in an urge needs: streak, Jeda, journal, morning/evening dhikr, reminders, PIN lock, manual backup/restore. These stay free forever.
 - Any copy that shames, scares or upsells during a Jeda session or right after a slip.
 - Plus screens or notifications that reveal what the app is (neutral wording, same rule as the rest of the app).
 
@@ -33,14 +32,14 @@ Izzah is free and anonymous. Plus is an optional paid layer that gives deeper se
 - B. "Protection and comfort": more disguises, auto-backup, themes and widgets. Instant but cosmetic.
 - C. "Companion": accountability partner and counselor. Highest impact, needs a backend and moderation.
 
-Chosen (by the owner): A for v1 plus auto-backup from B. C is postponed until a backend exists. Existing disguises stay free (safety); themes and widgets are out of v1.
+Chosen (by the owner): A for v1 plus auto-backup from B. C is postponed until a backend exists. Owner decision (2026-12-05): disguise becomes the headline Plus feature (the four launcher aliases move behind Plus). Themes and widgets are out of v1.
 
 ## Product design
 
 ### Free vs Plus
 | Free forever | Plus |
 |---|---|
-| Streak, hero, analytics bars, Jeda, journal, prayers, morning/evening dhikr, reminders, PIN, disguises, manual backup | Trigger insights, guided program, full dua/dhikr library, automatic backup |
+| Streak, hero, analytics bars, Jeda, journal, prayers, morning/evening dhikr, reminders, PIN, manual backup, default launcher icon | Disguise (Steps, Focus, Notes launchers), trigger insights, guided program, full dua/dhikr library, automatic backup |
 
 ### 1. Trigger insights
 A screen under Progress. Computed locally once there is enough data (suggested minimum: 14 logged days; below that show a calm "keep logging" state, never an empty chart).
@@ -69,21 +68,24 @@ A 30-day program (one short task per day), offered after onboarding or from Prog
 
 ### Paywall and purchase
 - One "Izzah Plus" screen: feature list, price options, restore purchases, and a clear "core stays free" line.
-- Plans: monthly, yearly, and a one-time lifetime purchase. No auto-charging free trial.
+- Plans, identical to Noor: one monthly subscription and one one-time lifetime purchase (non-consumable). No yearly plan, no auto-charging free trial. Product IDs `izzah_plus_monthly` and `izzah_plus_lifetime`. Prices are shown verbatim from Play (`formattedPrice`).
 - Entry points: locked cards, Settings row, and a single soft card on Progress. Never shown during Jeda, on the unlock screen, or within 24 hours after a logged slip.
 
 ## Technical design
-- Entitlement: `EntitlementRepository` (domain interface) exposing `Flow<Boolean> isPlus`, backed by Play Billing Library queries (`queryPurchasesAsync`) and cached in DataStore for offline use with a grace period. Fake implementation for tests and a debug override switch.
+- Billing mirrors Noor (`~/Documents/project/noor-app`): `BillingRepository` interface (`observeProducts`, `observeEntitlement`, `launchPurchase(activity, productId)`, `restorePurchases`, `refresh`), `PlayBillingRepository` (billing-ktx 8.0.0; always acknowledge, never consume lifetime; failed query never revokes), `FakeBillingRepository` in debug builds, `BillingConfig.PLUS_ENABLED` kill switch.
+- Entitlement model: `Entitlement` = Unknown | Active(plans) | NotActive | Pending. `Settings.isPlus` is a CACHE only; Play is authoritative. `SyncEntitlementUseCase` waits for Play's first real answer (10 s timeout) and reconciles. Pending is inert in both directions.
+- Downgrade (`PlusEntitlementUseCase.downgrade`): sets isPlus=false, resets the launcher to the default Izzah icon via `DisguiseManager.apply(Disguise.IZZAH)`, and turns off the auto-backup worker. A lapsed subscriber must not keep Plus-only state (same rule as Noor). Because disguise change hides the app's real name, the downgrade also shows a one-time notice on next open explaining the icon was reset.
 - Gate: one `PlusGate` composable/helper that takes the feature and either shows content or the locked preview that opens the paywall.
 - Billing wrapper in `data/billing/` (Koin-provided), products declared as constants. Product IDs and prices set up in Play Console (owner task).
 - Insights engine: pure functions in `domain/logic/` (`InsightEngine`) over `DayLog` + `JournalEntry` lists, unit-tested with fixed data. UI in `presentation/insights/`.
 - Program: `domain/content/ProgramCatalog` (static, string resources) plus a small `ProgramRepository` over Settings; UI in `presentation/program/`.
 - Library: extend `DhikrCatalog` with categories and a `DuaItem` reuse of `DhikrItem`; hub gets sections.
+- Disguise gate: `DisguiseScreen` shows the three non-default tiles with a Plus badge for free users, tapping opens the paywall; `SetDisguise` for a non-IZZAH value is refused in the ViewModel when not Plus (not only in the UI).
 - Auto backup: WorkManager periodic worker, SAF tree URI persisted in Settings, new Keystore-wrapped backup key.
 - Copy: all new strings via the copy deck, then regenerate `strings.xml`.
 
 ## Order of work (builder may refine)
-1. Entitlement + billing wrapper + paywall screen + debug override + gate.
+1. Entitlement + billing wrapper (ported from Noor) + paywall screen + debug fake + gate + disguise gating and downgrade reset.
 2. Insights engine and screen.
 3. Dua/dhikr library expansion.
 4. Guided program.
@@ -102,6 +104,6 @@ Each step ships behind the gate with `isPlus` forced on in debug builds.
 - Whether Keystore-held backup key is acceptable (backup then restorable only with PIN, but the key lives on the device; a new phone restore still uses the PIN as today).
 
 ## Calls made by the author (please check)
-- Disguise launchers stay free because they protect the person, not a convenience.
+- Disguise moves to Plus per owner. Risk noted: a lapsed subscriber gets the icon reset automatically (they could otherwise be stuck with a hidden app they cannot pay to change back).
 - No trial and no time-based soft-sell windows around slips.
 - Cloud backup and partner features explicitly deferred with the backend.
