@@ -34,3 +34,6 @@ Open points for the verifier:
 - Rumaysho's Indonesian translation and transliteration are their own writing: get permission or replace before a public release.
 - Time windows: Rumaysho puts evening dhikr from Maghrib to midnight; the app currently switches to evening at Asr.
 - Ayat Kursi in the Uthmani text renders with imperfect mark placement in Amiri; consider bundling Amiri Quran.
+
+## Update 2: Arabic only
+Decision: no Indonesian/English meaning and no transliteration in the reader, so nothing depends on Rumaysho's own writing (no permission needed). Only the Arabic (Quran/hadith text) and a reference line (QS/HR) are shown. The Arabic itself still needs verification. Time-window question (evening from Asr vs Maghrib) is still open.

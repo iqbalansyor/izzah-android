@@ -127,8 +127,6 @@ private fun ItemContent(state: DhikrSessionState, item: DhikrItem, onTap: () -> 
             val arabic = stringResource(item.arabic)
             val size = arabicSize(arabic.length)
             Text(arabic, Modifier.padding(top = 14.dp), style = IzzahType.arabic(size).copy(lineHeight = (size.value * 1.9f).sp), textAlign = TextAlign.Center)
-            item.translit?.let { Text(stringResource(it), style = IzzahType.outfit(16.sp, FontWeight.SemiBold, lineHeight = 1.6f), textAlign = TextAlign.Center) }
-            Text(stringResource(item.meaning), style = IzzahType.outfit(14.5.sp, FontWeight.Normal, lineHeight = 1.65f), color = IzzahColors.Meta, textAlign = TextAlign.Center)
         }
         Text(
             stringResource(item.source),
@@ -177,8 +175,8 @@ private fun DoneContent(onBack: () -> Unit, modifier: Modifier) {
 }
 
 private fun arabicSize(length: Int) = when {
-    length > 250 -> 24.sp
-    length > 120 -> 28.sp
-    length > 50 -> 34.sp
-    else -> 40.sp
+    length > 300 -> 28.sp
+    length > 120 -> 34.sp
+    length > 50 -> 40.sp
+    else -> 46.sp
 }
