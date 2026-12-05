@@ -116,35 +116,47 @@ private fun ItemContent(state: DhikrSessionState, item: DhikrItem, onTap: () -> 
                 }
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+            verticalArrangement = Arrangement.spacedBy(22.dp, Alignment.CenterVertically),
         ) {
             Text(
-                stringResource(R.string.dhikr_progress, state.index + 1, state.items.size) + " · " + stringResource(R.string.dhikr_repeat, item.repeat),
+                stringResource(R.string.dhikr_progress, state.index + 1, state.items.size) +
+                    if (item.repeat > 1) " · " + stringResource(R.string.dhikr_repeat, item.repeat) else "",
                 style = IzzahType.outfit(13.sp, FontWeight.SemiBold, tracking = .06f),
                 color = IzzahColors.TextSecondary,
             )
             val arabic = stringResource(item.arabic)
-            Text(arabic, Modifier.padding(top = 22.dp, bottom = 6.dp), style = IzzahType.arabic(arabicSize(arabic.length)), textAlign = TextAlign.Center)
-            item.translit?.let { Text(stringResource(it), style = IzzahType.outfit(16.sp, FontWeight.SemiBold, lineHeight = 1.4f), textAlign = TextAlign.Center) }
-            Text(stringResource(item.meaning), style = IzzahType.outfit(14.sp, FontWeight.Normal, lineHeight = 1.45f), color = IzzahColors.Meta, textAlign = TextAlign.Center)
-            Text(stringResource(item.source), style = IzzahType.outfit(12.sp, FontWeight.Medium), color = IzzahColors.Footnote, textAlign = TextAlign.Center)
-        }
-        val interaction = remember { MutableInteractionSource() }
-        ConicRing(
-            state.progress,
-            Modifier.padding(vertical = 14.dp).pressScale(interaction, .97f).clip(CircleShape).clickable(interaction, null, role = Role.Button, onClick = onTap),
-        ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("${state.count}", style = IzzahType.outfit(72.sp, FontWeight.ExtraBold, tracking = -.04f, lineHeight = 1f))
-                Text(stringResource(R.string.dhikr_count_hint, item.repeat), style = IzzahType.outfit(14.sp, FontWeight.Normal), color = IzzahColors.Meta)
-            }
+            val size = arabicSize(arabic.length)
+            Text(arabic, Modifier.padding(top = 14.dp), style = IzzahType.arabic(size).copy(lineHeight = (size.value * 1.9f).sp), textAlign = TextAlign.Center)
+            item.translit?.let { Text(stringResource(it), style = IzzahType.outfit(16.sp, FontWeight.SemiBold, lineHeight = 1.6f), textAlign = TextAlign.Center) }
+            Text(stringResource(item.meaning), style = IzzahType.outfit(14.5.sp, FontWeight.Normal, lineHeight = 1.65f), color = IzzahColors.Meta, textAlign = TextAlign.Center)
         }
         Text(
-            stringResource(R.string.dhikr_skip),
-            Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onSkip).padding(horizontal = 20.dp, vertical = 10.dp),
-            style = IzzahType.outfit(15.sp, FontWeight.SemiBold),
+            stringResource(item.source),
+            Modifier.padding(top = 10.dp),
+            style = IzzahType.outfit(12.5.sp, FontWeight.Medium),
             color = IzzahColors.TextSecondary,
+            textAlign = TextAlign.Center,
         )
+        if (item.repeat == 1) {
+            PrimaryButton(stringResource(R.string.dhikr_next), onTap, Modifier.fillMaxWidth().padding(top = 18.dp))
+        } else {
+            val interaction = remember { MutableInteractionSource() }
+            ConicRing(
+                state.progress,
+                Modifier.padding(vertical = 14.dp).pressScale(interaction, .97f).clip(CircleShape).clickable(interaction, null, role = Role.Button, onClick = onTap),
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("${state.count}", style = IzzahType.outfit(72.sp, FontWeight.ExtraBold, tracking = -.04f, lineHeight = 1f))
+                    Text(stringResource(R.string.dhikr_count_hint, item.repeat), style = IzzahType.outfit(14.sp, FontWeight.Normal), color = IzzahColors.Meta)
+                }
+            }
+            Text(
+                stringResource(R.string.dhikr_skip),
+                Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onSkip).padding(horizontal = 20.dp, vertical = 10.dp),
+                style = IzzahType.outfit(15.sp, FontWeight.SemiBold),
+                color = IzzahColors.TextSecondary,
+            )
+        }
     }
 }
 

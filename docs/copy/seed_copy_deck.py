@@ -205,6 +205,7 @@ s("dhikr_src_radhitu", "Dzikir", "HR. Abu Daud no. 5072, Tirmidzi no. 3389", "Ha
 s("dhikr_src_yahayyu", "Dzikir", "HR. An Nasai (Al Kubro), Al Hakim 1: 545", "Hadith: an-Nasa'i (al-Kubra), al-Hakim 1:545", "Hadith/Quran reference line under each dhikr.", "NEW")
 s("dhikr_src_tasbih100", "Dzikir", "HR. Muslim no. 2692", "Hadith: Muslim 2692", "Hadith/Quran reference line under each dhikr.", "NEW")
 s("dhikr_src_kalimat", "Dzikir", "HR. Ahmad 2: 290", "Hadith: Ahmad 2:290", "Hadith/Quran reference line under each dhikr.", "NEW")
+s("dhikr_next", "Dzikir", "Lanjut", "Next", "Shown instead of the tap counter for dhikr read once.", "NEW")
 s("dhikr_skip", "Dzikir", "Lewati", "Skip", "", "NEW")
 s("dhikr_done_title", "Dzikir", "Selesai. Semoga Allah menerimanya.", "Done. May Allah accept it.", "Needs native/ustadz review.", "NEW")
 s("dhikr_done_cta", "Dzikir", "Kembali", "Back", "", "NEW")
