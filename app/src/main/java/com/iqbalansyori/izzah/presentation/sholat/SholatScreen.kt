@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -100,9 +102,15 @@ fun SholatScreen(state: SholatState, onAction: (SholatAction) -> Unit, onBack: (
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    Icon(IzzahGlyphs.Star, null, Modifier.size(26.dp), tint = if (done) IzzahColors.Star else IzzahColors.Text.copy(alpha = .4f))
-                    Text(stringResource(p.label), Modifier.weight(1f), style = IzzahType.outfit(17.sp, FontWeight.SemiBold))
-                    Text(state.times?.get(p)?.let { formats.time(it) } ?: "–", style = IzzahType.outfit(15.sp, FontWeight.Normal), color = IzzahColors.Meta)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(stringResource(p.label), style = IzzahType.outfit(17.sp, FontWeight.SemiBold))
+                        state.times?.get(p)?.let { Text(formats.time(it), style = IzzahType.outfit(14.sp, FontWeight.Medium), color = IzzahColors.Meta) }
+                    }
+                    Box(
+                        Modifier.size(30.dp).clip(CircleShape)
+                            .then(if (done) Modifier.background(IzzahColors.Lavender) else Modifier.border(2.dp, IzzahColors.Text.copy(alpha = .4f), CircleShape)),
+                        contentAlignment = Alignment.Center,
+                    ) { if (done) Icon(IzzahGlyphs.Check, null, Modifier.size(17.dp), tint = IzzahColors.Bg) }
                 }
             }
         }
