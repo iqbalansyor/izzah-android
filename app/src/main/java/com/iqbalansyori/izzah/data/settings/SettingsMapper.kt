@@ -44,6 +44,8 @@ object SettingsMapper {
             ?: defaults.disguise,
         hideInRecents = p[SettingsKeys.hideInRecents] ?: defaults.hideInRecents,
         location = p[SettingsKeys.location]?.let { runCatching { json.decodeFromString(GeoPoint.serializer(), it) }.getOrNull() },
+        dhikrMorningDone = p[SettingsKeys.dhikrMorningDay]?.let { LocalDate.fromEpochDays(it.toInt()) },
+        dhikrEveningDone = p[SettingsKeys.dhikrEveningDay]?.let { LocalDate.fromEpochDays(it.toInt()) },
     )
 
     fun write(p: MutablePreferences, s: Settings) {
@@ -66,6 +68,8 @@ object SettingsMapper {
         p[SettingsKeys.disguise] = s.disguise.name
         p[SettingsKeys.hideInRecents] = s.hideInRecents
         p.putOrRemove(SettingsKeys.location, s.location?.let { json.encodeToString(GeoPoint.serializer(), it) })
+        p.putOrRemove(SettingsKeys.dhikrMorningDay, s.dhikrMorningDone?.toEpochDays()?.toLong())
+        p.putOrRemove(SettingsKeys.dhikrEveningDay, s.dhikrEveningDone?.toEpochDays()?.toLong())
     }
 
     private fun <T> MutablePreferences.putOrRemove(key: Key<T>, value: T?) {

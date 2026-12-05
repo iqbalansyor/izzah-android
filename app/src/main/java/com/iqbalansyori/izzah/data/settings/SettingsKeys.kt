@@ -25,4 +25,6 @@ object SettingsKeys {
     val disguise = stringPreferencesKey("disguise")
     val hideInRecents = booleanPreferencesKey("hide_in_recents")
     val location = stringPreferencesKey("location")
+    val dhikrMorningDay = longPreferencesKey("dhikr_morning_epoch_day")
+    val dhikrEveningDay = longPreferencesKey("dhikr_evening_epoch_day")
 }

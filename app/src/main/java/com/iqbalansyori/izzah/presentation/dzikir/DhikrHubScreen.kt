@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,12 +26,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.iqbalansyori.izzah.R
 import com.iqbalansyori.izzah.designsystem.component.BackButton
+import com.iqbalansyori.izzah.designsystem.icons.IzzahGlyphs
 import com.iqbalansyori.izzah.designsystem.theme.IzzahColors
 import com.iqbalansyori.izzah.designsystem.theme.IzzahShapes
 import com.iqbalansyori.izzah.designsystem.theme.IzzahType
 
 @Composable
-fun DhikrHubScreen(suggested: DhikrSession, onSession: (DhikrSession) -> Unit, onAfterPrayer: () -> Unit, onBack: () -> Unit) {
+fun DhikrHubScreen(suggested: DhikrSession, doneToday: Set<DhikrSession>, onSession: (DhikrSession) -> Unit, onAfterPrayer: () -> Unit, onBack: () -> Unit) {
     Column(
         Modifier.fillMaxSize().background(IzzahColors.Bg).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 22.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -44,14 +47,14 @@ fun DhikrHubScreen(suggested: DhikrSession, onSession: (DhikrSession) -> Unit, o
             style = IzzahType.outfit(14.5.sp, FontWeight.Normal),
             color = IzzahColors.TextSecondary,
         )
-        HubRow(R.string.dhikr_morning_title, R.string.dhikr_morning_desc, suggested == DhikrSession.MORNING) { onSession(DhikrSession.MORNING) }
-        HubRow(R.string.dhikr_evening_title, R.string.dhikr_evening_desc, suggested == DhikrSession.EVENING) { onSession(DhikrSession.EVENING) }
-        HubRow(R.string.dzikir_title, R.string.dhikr_after_prayer_desc, false, onAfterPrayer)
+        HubRow(R.string.dhikr_morning_title, R.string.dhikr_morning_desc, suggested == DhikrSession.MORNING, DhikrSession.MORNING in doneToday) { onSession(DhikrSession.MORNING) }
+        HubRow(R.string.dhikr_evening_title, R.string.dhikr_evening_desc, suggested == DhikrSession.EVENING, DhikrSession.EVENING in doneToday) { onSession(DhikrSession.EVENING) }
+        HubRow(R.string.dzikir_title, R.string.dhikr_after_prayer_desc, false, false, onAfterPrayer)
     }
 }
 
 @Composable
-private fun HubRow(title: Int, desc: Int, highlight: Boolean, onClick: () -> Unit) {
+private fun HubRow(title: Int, desc: Int, highlight: Boolean, done: Boolean, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(IzzahShapes.R14).background(IzzahColors.Card)
             .border(1.dp, if (highlight) IzzahColors.Lavender.copy(alpha = .6f) else IzzahColors.Border, IzzahShapes.R14)
@@ -62,7 +65,16 @@ private fun HubRow(title: Int, desc: Int, highlight: Boolean, onClick: () -> Uni
             Text(stringResource(title), style = IzzahType.outfit(18.sp, FontWeight.Bold))
             Text(stringResource(desc), style = IzzahType.outfit(13.5.sp, FontWeight.Normal), color = IzzahColors.Meta)
         }
-        if (highlight) {
+        if (done) {
+            Row(
+                Modifier.clip(IzzahShapes.R12).background(IzzahColors.Selected).padding(horizontal = 10.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+                Icon(IzzahGlyphs.Check, null, Modifier.size(14.dp), tint = IzzahColors.Lavender)
+                Text(stringResource(R.string.dhikr_done_today), style = IzzahType.outfit(12.sp, FontWeight.Bold), color = IzzahColors.Lavender)
+            }
+        } else if (highlight) {
             Box(Modifier.clip(IzzahShapes.R12).background(IzzahColors.Lavender).padding(horizontal = 10.dp, vertical = 5.dp)) {
                 Text(stringResource(R.string.dhikr_now), style = IzzahType.outfit(12.sp, FontWeight.Bold), color = IzzahColors.Bg)
             }

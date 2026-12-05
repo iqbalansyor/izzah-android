@@ -174,6 +174,7 @@
     <string name="dhikr_progress">%1$d / %2$d</string>
     <string name="dhikr_repeat">Read %1$d×</string>
     <string name="dhikr_count_hint">of %1$d · tap</string>
+    <string name="dhikr_done_today">Read today</string>
     <string name="dhikr_skip">Skip</string>
     <string name="dhikr_done_title">Done. May Allah accept it.</string>
     <string name="dhikr_done_cta">Back</string>

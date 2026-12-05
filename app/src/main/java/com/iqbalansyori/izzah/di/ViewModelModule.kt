@@ -34,7 +34,7 @@ val viewModelModule = module {
     viewModel { ProgressViewModel(get(), get(), get(), get(), get()) }
     viewModel { JedaViewModel(get(), get()) }
     viewModel { DzikirViewModel() }
-    viewModel { (session: DhikrSession) -> DhikrSessionViewModel(session) }
+    viewModel { (session: DhikrSession) -> DhikrSessionViewModel(session, get(), get()) }
     viewModel { JurnalViewModel(get()) }
     viewModel { MulaiViewModel(get()) }
     viewModel { ProtectViewModel(get(), get()) { get<KeepRunningGuide>().shouldShow() } }

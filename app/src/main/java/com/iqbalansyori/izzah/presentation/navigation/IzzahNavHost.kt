@@ -58,6 +58,9 @@ import com.iqbalansyori.izzah.presentation.welcome.WelcomeScreen
 import com.iqbalansyori.izzah.presentation.unlock.UnlockRoot
 import kotlinx.coroutines.launch
 import com.iqbalansyori.izzah.domain.TimeSource
+import com.iqbalansyori.izzah.domain.model.Settings
+import com.iqbalansyori.izzah.domain.today
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrSession
 import kotlinx.datetime.toLocalDateTime
 import org.koin.compose.koinInject
 
@@ -165,8 +168,14 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
         composable<SholatRoute> { SholatRoot(onBack = { nav.popBackStack() }) }
         composable<DhikrHubRoute> {
             val time = koinInject<TimeSource>()
+            val settings by koinInject<SettingsRepository>().settings.collectAsStateWithLifecycle(Settings())
+            val today = time.today()
             DhikrHubScreen(
                 suggested = DhikrCatalog.suggested(time.now().toLocalDateTime(time.zone).hour),
+                doneToday = setOfNotNull(
+                    DhikrSession.MORNING.takeIf { settings.dhikrMorningDone == today },
+                    DhikrSession.EVENING.takeIf { settings.dhikrEveningDone == today },
+                ),
                 onSession = { nav.navigate(DhikrSessionRoute(it)) },
                 onAfterPrayer = { nav.navigate(DzikirRoute) },
                 onBack = { nav.popBackStack() },

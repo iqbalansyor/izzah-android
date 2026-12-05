@@ -4,10 +4,27 @@ import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isTrue
+import com.iqbalansyori.izzah.testing.FakeSettingsRepository
+import com.iqbalansyori.izzah.testing.FakeTimeSource
+import com.iqbalansyori.izzah.testing.MainDispatcherExtension
+import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.extension.RegisterExtension
 
 class DhikrSessionViewModelTest {
-    private val vm = DhikrSessionViewModel(DhikrSession.MORNING)
+    companion object {
+        @JvmField
+        @RegisterExtension
+        val main = MainDispatcherExtension()
+    }
+
+    private val settings = FakeSettingsRepository()
+    private val time = FakeTimeSource(Instant.parse("2026-12-05T08:00:00Z"), TimeZone.UTC)
+    private val today = LocalDate(2026, 12, 5)
+    private val vm = DhikrSessionViewModel(DhikrSession.MORNING, settings, time)
     private val repeats = DhikrCatalog.items(DhikrSession.MORNING).map { it.repeat }
 
     @Test
@@ -43,5 +60,18 @@ class DhikrSessionViewModelTest {
         assertThat(DhikrCatalog.suggested(16)).isEqualTo(DhikrSession.EVENING)
         assertThat(DhikrCatalog.suggested(1)).isEqualTo(DhikrSession.EVENING)
         assertThat(vm.state.value.finished).isFalse()
+    }
+
+    @Test
+    fun `finishing by counting marks the session done today`() = runTest {
+        repeat(repeats.sum()) { vm.tap() }
+        assertThat(settings.current().dhikrMorningDone).isEqualTo(today)
+        assertThat(settings.current().dhikrEveningDone).isEqualTo(null)
+    }
+
+    @Test
+    fun `skipping everything does not mark the session done`() = runTest {
+        repeat(repeats.size) { vm.skip() }
+        assertThat(settings.current().dhikrMorningDone).isEqualTo(null)
     }
 }

@@ -193,6 +193,7 @@ s("dhikr_now", "Dzikir", "Sekarang", "Now", "Badge on the session that fits the 
 s("dhikr_progress", "Dzikir", "{step} / {n}", "{step} / {n}", "Reader progress.")
 s("dhikr_repeat", "Dzikir", "Baca {count}×", "Read {count}×", "", "NEW")
 s("dhikr_count_hint", "Dzikir", "dari {n} · ketuk", "of {n} · tap", "", "NEW")
+s("dhikr_done_today", "Dzikir", "Sudah dibaca", "Read today", "Badge on a session finished today.", "NEW")
 s("dhikr_skip", "Dzikir", "Lewati", "Skip", "", "NEW")
 s("dhikr_done_title", "Dzikir", "Selesai. Semoga Allah menerimanya.", "Done. May Allah accept it.", "Needs native/ustadz review.", "NEW")
 s("dhikr_done_cta", "Dzikir", "Kembali", "Back", "", "NEW")
