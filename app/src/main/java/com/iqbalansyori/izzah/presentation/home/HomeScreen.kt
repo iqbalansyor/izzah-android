@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -88,8 +90,7 @@ fun HomeScreen(state: HomeState, onAction: (HomeAction) -> Unit, nav: HomeNav) {
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
         Header(state, formats, nav.onSettings)
-        Hero(state.streak, formats.clock(clock))
-        StreakStats(state)
+        Hero(state, formats.clock(clock))
         Shortcuts(nav)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             DayBars(state.bars, state.selected, { onAction(HomeAction.TapBar(it)) }, Modifier.padding(start = 20.dp))
@@ -147,16 +148,41 @@ private fun Header(state: HomeState, formats: LocaleFormats, onSettings: () -> U
 }
 
 @Composable
-private fun Hero(streak: Int, clock: String) {
+private fun Hero(state: HomeState, clock: String) {
+    val values = listOf(state.streak, state.longest, state.kept)
+    val labels = listOf(R.string.home_hero_label, R.string.home_stat_longest, R.string.home_stat_total)
+    val pager = rememberPagerState { values.size }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(
-            stringResource(R.string.home_hero_label).uppercase(),
-            style = IzzahType.outfit(12.5.sp, FontWeight.SemiBold, tracking = .18f),
-            color = IzzahColors.TextSecondary,
-        )
-        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("$streak", style = IzzahType.outfit(112.sp, FontWeight.ExtraBold, tracking = -.06f, lineHeight = 1f))
-            Text(pluralStringResource(R.plurals.home_hero_unit, streak), Modifier.padding(bottom = 18.dp), style = IzzahType.outfit(30.sp, FontWeight.Bold))
+        HorizontalPager(pager, Modifier.fillMaxWidth()) { page ->
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    stringResource(labels[page]).uppercase(),
+                    style = IzzahType.outfit(12.5.sp, FontWeight.SemiBold, tracking = .18f),
+                    color = IzzahColors.TextSecondary,
+                )
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("${values[page]}", style = IzzahType.outfit(112.sp, FontWeight.ExtraBold, tracking = -.06f, lineHeight = 1f))
+                    Text(pluralStringResource(R.plurals.home_hero_unit, values[page]), Modifier.padding(bottom = 18.dp), style = IzzahType.outfit(30.sp, FontWeight.Bold))
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            repeat(values.size) { i ->
+                val on = pager.currentPage == i
+                Box(
+                    Modifier.size(if (on) 7.dp else 6.dp).clip(CircleShape)
+                        .background(if (on) IzzahColors.Text else IzzahColors.Text.copy(alpha = .28f)),
+                )
+            }
+        }
+        if (state.slippedToday) {
+            Text(
+                stringResource(R.string.home_slip_today_note, state.kept),
+                Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 4.dp),
+                style = IzzahType.outfit(14.sp, FontWeight.Medium, lineHeight = 1.45f),
+                color = IzzahColors.TextSecondary,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
         }
         Row(
             Modifier.border(1.dp, IzzahColors.Text.copy(alpha = .16f), androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
@@ -167,36 +193,6 @@ private fun Hero(streak: Int, clock: String) {
             Box(Modifier.size(8.dp).clip(CircleShape).background(IzzahColors.Blue))
             Text(stringResource(R.string.home_today_clock, clock), style = IzzahType.outfit(16.sp, FontWeight.SemiBold))
         }
-    }
-}
-
-@Composable
-private fun StreakStats(state: HomeState) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (state.slippedToday) {
-            Text(
-                stringResource(R.string.home_slip_today_note, state.kept),
-                Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-                style = IzzahType.outfit(14.sp, FontWeight.Medium, lineHeight = 1.45f),
-                color = IzzahColors.TextSecondary,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            )
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StatTile(state.longest, R.string.home_stat_longest, Modifier.weight(1f))
-            StatTile(state.kept, R.string.home_stat_total, Modifier.weight(1f))
-        }
-    }
-}
-
-@Composable
-private fun StatTile(value: Int, label: Int, modifier: Modifier) {
-    Column(
-        modifier.clip(IzzahShapes.Button).background(IzzahColors.Card).border(1.dp, IzzahColors.Border, IzzahShapes.Button).padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        Text("$value", style = IzzahType.outfit(24.sp, FontWeight.ExtraBold, tracking = -.02f, lineHeight = 1.1f))
-        Text(stringResource(label), style = IzzahType.outfit(12.5.sp, FontWeight.Medium), color = IzzahColors.Meta)
     }
 }
 
