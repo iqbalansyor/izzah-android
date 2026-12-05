@@ -48,6 +48,8 @@ object SettingsMapper {
         dhikrEveningDone = p[SettingsKeys.dhikrEveningDay]?.let { LocalDate.fromEpochDays(it.toInt()) },
         isPlus = p[SettingsKeys.isPlus] ?: defaults.isPlus,
         plusDowngradeNotice = p[SettingsKeys.plusDowngradeNotice] ?: defaults.plusDowngradeNotice,
+        programStart = p[SettingsKeys.programStart]?.let { LocalDate.fromEpochDays(it.toInt()) },
+        programDone = p[SettingsKeys.programDone]?.split(',')?.mapNotNull { it.toIntOrNull() }?.toSet().orEmpty(),
     )
 
     fun write(p: MutablePreferences, s: Settings) {
@@ -74,6 +76,8 @@ object SettingsMapper {
         p.putOrRemove(SettingsKeys.dhikrEveningDay, s.dhikrEveningDone?.toEpochDays()?.toLong())
         p[SettingsKeys.isPlus] = s.isPlus
         p[SettingsKeys.plusDowngradeNotice] = s.plusDowngradeNotice
+        p.putOrRemove(SettingsKeys.programStart, s.programStart?.toEpochDays()?.toLong())
+        p[SettingsKeys.programDone] = s.programDone.sorted().joinToString(",")
     }
 
     private fun <T> MutablePreferences.putOrRemove(key: Key<T>, value: T?) {

@@ -43,7 +43,8 @@ Built: 4 Plus categories (Sleep & waking 6, Worry 8, Repentance 4 incl. sayyidul
 - T11. Extend `DhikrCatalog`: categories (after-prayer, sleep, waking, anxiety, forgiveness, protection) reusing `DhikrItem` (Arabic + one-line topic + source). Arabic only plus own topic lines (no Rumaysho/third-party translations); mark NEW in deck; list items needing a verifier in `docs/plans/dua-library-sources.md`.
 - T12. Hub gets sections; non-morning/evening categories gated by Plus (locked rows open paywall). Favourites + "read today" in Settings/DataStore (mapper read+write). Reuse `DhikrSessionScreen` (session becomes a catalog id instead of the 2-value enum; keep `DhikrSession` for morning/evening and add a `DhikrList(categoryId)` route).
 
-## Phase 4: Guided program (30 days)
+## Phase 4: Guided program (DONE 2026-12-05, unpushed)
+Built: 30 days in 4 weeks (own wording, ID+EN, flagged for verifier), `ProgramLogic` (unlocked day clamp 1..30; slips never affect it; missed days wait), start date + done days in Settings, Program screen (free users read day 1 only, others open the paywall), Progress card. Emulator-checked: start, expand, mark done. Not built: dhikr suggestion per day; progress is not part of the backup.
 - T13. `domain/content/ProgramCatalog.kt`: 30 days, each (reflection prompt key, action key, optional dhikr/dua item). Own wording, neutral, religion in content not decoration. Draft with ID+EN, flag NEW for verifier.
 - T14. `ProgramRepository` over Settings (`programStartDate`, `programDoneDays` as a bitmask or comma string; mapper read+write). Day logic: today's unlocked day = min(30, days since start + 1); missing days wait; a slip never resets. Unit tests.
 - T15. `presentation/program/` screen (list of days: locked/today/done) + day detail; entry from Progress and the Home card suggestion. Plus-gated start (free users see day 1 preview only).

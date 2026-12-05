@@ -49,6 +49,8 @@ fun PaywallScreen(state: PaywallState, message: String?, onAction: (PaywallActio
             Column(Modifier.fillMaxWidth().background(IzzahColors.Card, com.iqbalansyori.izzah.designsystem.theme.IzzahShapes.Group).padding(18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Perk(R.string.paywall_perk_disguise, R.string.paywall_perk_disguise_sub)
                 Perk(R.string.paywall_perk_insights, R.string.paywall_perk_insights_sub)
+                Perk(R.string.paywall_perk_program, R.string.paywall_perk_program_sub)
+                Perk(R.string.paywall_perk_library, R.string.paywall_perk_library_sub)
             }
             Text(stringResource(R.string.paywall_more_coming), style = IzzahType.outfit(13.sp, FontWeight.Normal, lineHeight = 1.45f), color = IzzahColors.Footnote)
 

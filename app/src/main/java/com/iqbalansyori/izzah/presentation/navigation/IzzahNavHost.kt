@@ -151,7 +151,7 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
                             onMulaiLagi = { nav.navigate(MulaiLagiRoute) },
                         ),
                     )
-                    TabDest.PROGRESS -> ProgressRoot(onInsights = { nav.navigate(InsightsRoute) }, onPaywall = { nav.navigate(PaywallRoute) })
+                    TabDest.PROGRESS -> ProgressRoot(onInsights = { nav.navigate(InsightsRoute) }, onProgram = { nav.navigate(ProgramRoute) }, onPaywall = { nav.navigate(PaywallRoute) })
                     TabDest.PROTECT -> ProtectRoot(onAddApp = { nav.navigate(AppPickerRoute) }, onPreview = { nav.navigate(ShieldPreviewRoute) })
                     TabDest.SETTINGS -> SettingsRoot(
                         SettingsNav(
@@ -194,6 +194,13 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
         composable<DoaRoute> { DoaScreen(onBack = { nav.popBackStack() }) }
         composable<JurnalRoute> { JurnalRoot(onBack = { nav.popBackStack() }) }
         composable<DisguiseRoute> { DisguiseRoot(onBack = { nav.popBackStack() }, onPaywall = { nav.navigate(PaywallRoute) }) }
+        composable<ProgramRoute> {
+            com.iqbalansyori.izzah.presentation.program.ProgramRoot(
+                onReading = { nav.navigate(DhikrCategoryRoute(it)) },
+                onPaywall = { nav.navigate(PaywallRoute) },
+                onBack = { nav.popBackStack() },
+            )
+        }
         composable<InsightsRoute> {
             com.iqbalansyori.izzah.presentation.insights.InsightsRoot(
                 onAction = {

@@ -27,6 +27,8 @@ data class Settings(
     val dhikrEveningDone: LocalDate? = null,
     val isPlus: Boolean = false,
     val plusDowngradeNotice: Boolean = false,
+    val programStart: LocalDate? = null,
+    val programDone: Set<Int> = emptySet(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -39,7 +41,8 @@ data class Settings(
             lockedPackages == other.lockedPackages && lockMode == other.lockMode && disguise == other.disguise &&
             hideInRecents == other.hideInRecents && location == other.location &&
             dhikrMorningDone == other.dhikrMorningDone && dhikrEveningDone == other.dhikrEveningDone &&
-            isPlus == other.isPlus && plusDowngradeNotice == other.plusDowngradeNotice
+            isPlus == other.isPlus && plusDowngradeNotice == other.plusDowngradeNotice &&
+            programStart == other.programStart && programDone == other.programDone
     }
 
     override fun hashCode(): Int {
@@ -66,6 +69,8 @@ data class Settings(
         h = 31 * h + (dhikrEveningDone?.hashCode() ?: 0)
         h = 31 * h + isPlus.hashCode()
         h = 31 * h + plusDowngradeNotice.hashCode()
+        h = 31 * h + (programStart?.hashCode() ?: 0)
+        h = 31 * h + programDone.hashCode()
         return h
     }
 

@@ -29,4 +29,6 @@ object SettingsKeys {
     val dhikrEveningDay = longPreferencesKey("dhikr_evening_epoch_day")
     val isPlus = booleanPreferencesKey("is_plus")
     val plusDowngradeNotice = booleanPreferencesKey("plus_downgrade_notice")
+    val programStart = longPreferencesKey("program_start_epoch_day")
+    val programDone = stringPreferencesKey("program_done_days")
 }
