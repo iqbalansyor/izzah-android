@@ -47,7 +47,7 @@ import org.koin.compose.koinInject
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ProgressScreen(state: ProgressState, onAction: (ProgressAction) -> Unit) {
+fun ProgressScreen(state: ProgressState, onAction: (ProgressAction) -> Unit, onPatterns: () -> Unit = {}) {
     val formats = koinInject<LocaleFormats>()
     Column(
         Modifier.fillMaxSize().background(IzzahColors.Bg).statusBarsPadding().verticalScroll(rememberScrollState())
@@ -141,6 +141,19 @@ fun ProgressScreen(state: ProgressState, onAction: (ProgressAction) -> Unit) {
             Stat("${state.prayerPercent}%", stringResource(R.string.progress_stat_prayer), Modifier.weight(1f))
             Stat("${state.checkinDays}", stringResource(R.string.progress_stat_checkin), Modifier.weight(1f))
             Stat("${state.jedaCompleted}×", stringResource(R.string.progress_stat_jeda), Modifier.weight(1f))
+        }
+        if (state.showPatternsCard) {
+            Row(
+                Modifier.fillMaxWidth().clip(IzzahShapes.Card).background(IzzahColors.Card).clickable(role = Role.Button, onClick = onPatterns).padding(18.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(stringResource(R.string.progress_plus_card_title), style = IzzahType.outfit(16.sp, FontWeight.SemiBold))
+                    Text(stringResource(R.string.progress_plus_card_sub), style = IzzahType.outfit(13.sp, FontWeight.Normal, lineHeight = 1.4f), color = IzzahColors.Meta)
+                }
+                if (!state.isPlus) Text(stringResource(R.string.plus_badge), style = IzzahType.outfit(12.sp, FontWeight.SemiBold, tracking = .08f), color = IzzahColors.Lavender)
+            }
         }
         state.insight?.let { window ->
             val remindAt = formats.minuteOfDay(ReminderDefaults.CHECKIN_MINUTE)

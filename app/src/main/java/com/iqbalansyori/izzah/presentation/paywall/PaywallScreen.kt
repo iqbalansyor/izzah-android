@@ -46,9 +46,9 @@ fun PaywallScreen(state: PaywallState, message: String?, onAction: (PaywallActio
             }
             Text(stringResource(R.string.paywall_subtitle), style = IzzahType.outfit(15.sp, FontWeight.Normal, lineHeight = 1.5f), color = IzzahColors.TextSecondary)
 
-            Column(Modifier.fillMaxWidth().background(IzzahColors.Card, com.iqbalansyori.izzah.designsystem.theme.IzzahShapes.Group).padding(18.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.paywall_perk_disguise), style = IzzahType.outfit(16.sp, FontWeight.SemiBold))
-                Text(stringResource(R.string.paywall_perk_disguise_sub), style = IzzahType.outfit(14.sp, FontWeight.Normal, lineHeight = 1.45f), color = IzzahColors.Meta)
+            Column(Modifier.fillMaxWidth().background(IzzahColors.Card, com.iqbalansyori.izzah.designsystem.theme.IzzahShapes.Group).padding(18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Perk(R.string.paywall_perk_disguise, R.string.paywall_perk_disguise_sub)
+                Perk(R.string.paywall_perk_insights, R.string.paywall_perk_insights_sub)
             }
             Text(stringResource(R.string.paywall_more_coming), style = IzzahType.outfit(13.sp, FontWeight.Normal, lineHeight = 1.45f), color = IzzahColors.Footnote)
 
@@ -96,4 +96,12 @@ private fun Plans(state: PaywallState, onAction: (PaywallAction) -> Unit, onSubs
         style = IzzahType.outfit(14.sp, FontWeight.SemiBold), color = IzzahColors.Meta, textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().clickable(enabled = !state.isPurchasing) { onAction(PaywallAction.Restore) }.padding(vertical = 12.dp),
     )
+}
+
+@Composable
+private fun Perk(@androidx.annotation.StringRes title: Int, @androidx.annotation.StringRes sub: Int) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(title), style = IzzahType.outfit(16.sp, FontWeight.SemiBold))
+        Text(stringResource(sub), style = IzzahType.outfit(14.sp, FontWeight.Normal, lineHeight = 1.45f), color = IzzahColors.Meta)
+    }
 }

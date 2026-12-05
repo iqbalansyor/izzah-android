@@ -19,4 +19,6 @@ data class ProgressState(
     val jedaCompleted: Int = 0,
     val insight: InsightWindow? = null,
     val reminderOn: Boolean = false,
+    val isPlus: Boolean = false,
+    val showPatternsCard: Boolean = false,
 )

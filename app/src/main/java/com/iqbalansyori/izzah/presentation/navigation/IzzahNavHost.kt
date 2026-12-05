@@ -150,7 +150,7 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
                             onMulaiLagi = { nav.navigate(MulaiLagiRoute) },
                         ),
                     )
-                    TabDest.PROGRESS -> ProgressRoot()
+                    TabDest.PROGRESS -> ProgressRoot(onInsights = { nav.navigate(InsightsRoute) }, onPaywall = { nav.navigate(PaywallRoute) })
                     TabDest.PROTECT -> ProtectRoot(onAddApp = { nav.navigate(AppPickerRoute) }, onPreview = { nav.navigate(ShieldPreviewRoute) })
                     TabDest.SETTINGS -> SettingsRoot(
                         SettingsNav(
@@ -187,6 +187,19 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
         composable<DoaRoute> { DoaScreen(onBack = { nav.popBackStack() }) }
         composable<JurnalRoute> { JurnalRoot(onBack = { nav.popBackStack() }) }
         composable<DisguiseRoute> { DisguiseRoot(onBack = { nav.popBackStack() }, onPaywall = { nav.navigate(PaywallRoute) }) }
+        composable<InsightsRoute> {
+            com.iqbalansyori.izzah.presentation.insights.InsightsRoot(
+                onAction = {
+                    when (it) {
+                        com.iqbalansyori.izzah.domain.logic.InsightAction.JEDA -> nav.navigate(JedaRoute)
+                        com.iqbalansyori.izzah.domain.logic.InsightAction.SHOLAT -> nav.navigate(SholatRoute)
+                        com.iqbalansyori.izzah.domain.logic.InsightAction.JURNAL -> nav.navigate(JurnalRoute)
+                    }
+                },
+                onPaywall = { nav.navigate(PaywallRoute) },
+                onBack = { nav.popBackStack() },
+            )
+        }
         composable<PaywallRoute> { com.iqbalansyori.izzah.presentation.paywall.PaywallRoot(onClose = { nav.popBackStack() }) }
         composable<DataRoute> { DataRoot(onBack = { nav.popBackStack() }) }
         composable<LanguageRoute> { LanguageRoot(onBack = { nav.popBackStack() }) }

@@ -44,6 +44,9 @@ class ProgressViewModel(
             jedaCompleted = done.size,
             insight = InsightCalculator.busiestWindow(done.map { it.startedAt.toLocalDateTime(time.zone) }),
             reminderOn = s.notifCheckin,
+            isPlus = s.isPlus,
+            // free users are never nudged within a day of a slip
+            showPatternsCard = s.isPlus || (!j.slippedToday && j.days.getOrNull(j.days.size - 2)?.slip != true),
         )
     }
 

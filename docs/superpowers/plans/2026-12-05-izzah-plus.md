@@ -33,7 +33,8 @@ Built as planned. Differences: no Progress soft card yet (moves to Phase 2 with 
 
 **T8. Verify (light).** Debug fake: toggle Plus via Paywall buy → disguise tiles unlock → downgrade path (fake "expire") resets the icon. Unit tests green. Note in README that real Play flow needs a Play Console internal track + licensed tester.
 
-## Phase 2: Trigger insights
+## Phase 2: Trigger insights (DONE 2026-12-05, unpushed)
+Built: `InsightEngine` (slip weekday, top trigger, mood before slips, prayers vs slips; min 14 days, min samples and margins per rule, max 5 cards), Insights screen, Progress entry card (Plus badge for free users, hidden for free users within a day of a slip), paywall perk. Differences from plan: no blurred locked preview (the Progress card opens the paywall instead); the existing free "busiest Jeda window" card is untouched. Emulator-checked with real 45-day data; 164 unit tests.
 - T9. `domain/logic/InsightEngine.kt`: input `List<DayLog>`, `List<JournalEntry>`, `List<JedaEvent>`; output `List<Insight>` (type, title key, args, 0..1 strength, optional suggested action). Rules: need ≥14 logged days else `InsufficientData(daysLogged)`. Insights: slip weekday cluster, time-of-day band (journal/Jeda timestamps), trigger/mood preceding slip days, protective pattern (all prayers logged or dhikr done vs slip rate). Wording descriptive only. Table-driven unit tests with fixed dates.
 - T10. `presentation/insights/` screen under Progress; 3-5 cards, one suggested action each (opens reminder settings / Jeda). Free users: one blurred locked card + paywall. Strings via deck, ID+EN.
 

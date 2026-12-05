@@ -33,6 +33,7 @@ val viewModelModule = module {
     viewModel { UnlockViewModel(get(), get(), get()) }
     viewModel { HomeViewModel(get(), get(), get(), get(), get()) }
     viewModel { ProgressViewModel(get(), get(), get(), get(), get()) }
+    viewModel { com.iqbalansyori.izzah.presentation.insights.InsightsViewModel(get(), get(), get(), get(), get()) }
     viewModel { JedaViewModel(get(), get()) }
     viewModel { DzikirViewModel() }
     viewModel { DhikrHubViewModel(get(), get(), get()) }

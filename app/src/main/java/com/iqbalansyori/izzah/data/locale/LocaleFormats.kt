@@ -8,6 +8,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.util.Locale
+import kotlinx.datetime.isoDayNumber
 
 class LocaleFormats(private val locale: () -> Locale) {
     // legacy "in" and modern "id" both mean Indonesian; normalise so CLDR data is always found
@@ -18,6 +19,9 @@ class LocaleFormats(private val locale: () -> Locale) {
         DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(loc()).format(t.toJavaLocalTime())
 
     fun clock(t: LocalTime): String = "%02d:%02d:%02d".format(t.hour, t.minute, t.second)
+
+    fun dayName(d: kotlinx.datetime.DayOfWeek): String =
+        java.time.DayOfWeek.of(d.isoDayNumber).getDisplayName(TextStyle.FULL, loc())
 
     fun weekday(d: LocalDate): String = d.toJavaLocalDate().dayOfWeek.getDisplayName(TextStyle.FULL, loc())
 
