@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 
-data class DhikrHubState(val suggested: DhikrSession = DhikrSession.MORNING, val doneToday: Set<DhikrSession> = emptySet())
+data class DhikrHubState(val suggested: DhikrSession = DhikrSession.MORNING, val doneToday: Set<DhikrSession> = emptySet(), val isPlus: Boolean = false)
 
 class DhikrHubViewModel(prayers: PrayerTimesRepository, settings: SettingsRepository, time: TimeSource) : ViewModel() {
     val state: StateFlow<DhikrHubState> = combine(prayers.observeToday(), settings.settings) { times, s ->
@@ -24,6 +24,7 @@ class DhikrHubViewModel(prayers: PrayerTimesRepository, settings: SettingsReposi
                 DhikrSession.MORNING.takeIf { s.dhikrMorningDone == today },
                 DhikrSession.EVENING.takeIf { s.dhikrEveningDone == today },
             ),
+            isPlus = s.isPlus,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DhikrHubState())
 }

@@ -1,6 +1,8 @@
 package com.iqbalansyori.izzah.presentation.dzikir
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
+import com.iqbalansyori.izzah.R
 import androidx.lifecycle.viewModelScope
 import com.iqbalansyori.izzah.domain.TimeSource
 import com.iqbalansyori.izzah.domain.repository.SettingsRepository
@@ -20,14 +22,28 @@ data class DhikrSessionState(val items: List<DhikrItem>, val index: Int = 0, val
     val progress get() = current?.let { count / it.repeat.toFloat() } ?: 1f
 }
 
+data class DhikrReading(@StringRes val title: Int, val items: List<DhikrItem>, val doneSession: DhikrSession?) {
+    companion object {
+        fun of(session: DhikrSession) = DhikrReading(
+            if (session == DhikrSession.MORNING) R.string.dhikr_morning_title else R.string.dhikr_evening_title,
+            DhikrCatalog.items(session),
+            session,
+        )
+
+        fun of(category: DhikrCategory) = DhikrReading(category.title, DhikrCatalog.items(category), null)
+    }
+}
+
 class DhikrSessionViewModel(
-    private val session: DhikrSession,
+    val reading: DhikrReading,
     private val settings: SettingsRepository,
     private val time: TimeSource,
 ) : ViewModel() {
+    constructor(session: DhikrSession, settings: SettingsRepository, time: TimeSource) : this(DhikrReading.of(session), settings, time)
+
     private var completedAny = false
 
-    private val _state = MutableStateFlow(DhikrSessionState(DhikrCatalog.items(session)))
+    private val _state = MutableStateFlow(DhikrSessionState(reading.items))
     val state: StateFlow<DhikrSessionState> = _state.asStateFlow()
 
     private val _haptic = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
@@ -56,6 +72,7 @@ class DhikrSessionViewModel(
     }
 
     private fun markDone() {
+        val session = reading.doneSession ?: return
         val today = time.today()
         viewModelScope.launch {
             settings.update {

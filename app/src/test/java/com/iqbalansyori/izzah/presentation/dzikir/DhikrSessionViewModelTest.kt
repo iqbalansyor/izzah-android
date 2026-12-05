@@ -81,4 +81,14 @@ class DhikrSessionViewModelTest {
         repeat(repeats.size) { vm.skip() }
         assertThat(settings.current().dhikrMorningDone).isEqualTo(null)
     }
+
+    @Test
+    fun `reading a library category never touches the morning or evening done state`() = runTest {
+        val category = DhikrCategory.WORRY
+        val categoryVm = DhikrSessionViewModel(DhikrReading.of(category), settings, time)
+        repeat(DhikrCatalog.items(category).sumOf { it.repeat }) { categoryVm.tap() }
+        assertThat(categoryVm.state.value.finished).isTrue()
+        assertThat(settings.current().dhikrMorningDone).isEqualTo(null)
+        assertThat(settings.current().dhikrEveningDone).isEqualTo(null)
+    }
 }

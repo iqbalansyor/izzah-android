@@ -34,6 +34,7 @@ import com.iqbalansyori.izzah.presentation.data.DataRoot
 import com.iqbalansyori.izzah.presentation.doa.DoaScreen
 import com.iqbalansyori.izzah.presentation.dzikir.DhikrHubViewModel
 import com.iqbalansyori.izzah.presentation.dzikir.DhikrHubScreen
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrReading
 import com.iqbalansyori.izzah.presentation.dzikir.DhikrSessionRoot
 import com.iqbalansyori.izzah.presentation.dzikir.DzikirRoot
 import com.iqbalansyori.izzah.presentation.home.HomeNav
@@ -177,11 +178,17 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
                 doneToday = state.doneToday,
                 onSession = { nav.navigate(DhikrSessionRoute(it)) },
                 onAfterPrayer = { nav.navigate(DzikirRoute) },
+                isPlus = state.isPlus,
+                onCategory = { nav.navigate(DhikrCategoryRoute(it)) },
+                onPaywall = { nav.navigate(PaywallRoute) },
                 onBack = { nav.popBackStack() },
             )
         }
         composable<DhikrSessionRoute> { entry ->
-            DhikrSessionRoot(entry.toRoute<DhikrSessionRoute>().session, onBack = { nav.popBackStack() })
+            DhikrSessionRoot(DhikrReading.of(entry.toRoute<DhikrSessionRoute>().session), onBack = { nav.popBackStack() })
+        }
+        composable<DhikrCategoryRoute> { entry ->
+            DhikrSessionRoot(DhikrReading.of(entry.toRoute<DhikrCategoryRoute>().category), onBack = { nav.popBackStack() })
         }
         composable<DzikirRoute> { DzikirRoot(onBack = { nav.popBackStack() }) }
         composable<DoaRoute> { DoaScreen(onBack = { nav.popBackStack() }) }

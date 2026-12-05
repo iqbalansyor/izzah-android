@@ -6,6 +6,13 @@ import kotlinx.datetime.LocalTime
 
 enum class DhikrSession { MORNING, EVENING }
 
+enum class DhikrCategory(@StringRes val title: Int, @StringRes val desc: Int) {
+    SLEEP_WAKE(R.string.dhikr_cat_sleep_title, R.string.dhikr_cat_sleep_desc),
+    WORRY(R.string.dhikr_cat_worry_title, R.string.dhikr_cat_worry_desc),
+    FORGIVENESS(R.string.dhikr_cat_forgive_title, R.string.dhikr_cat_forgive_desc),
+    PROTECTION(R.string.dhikr_cat_protect_title, R.string.dhikr_cat_protect_desc),
+}
+
 data class DhikrItem(
     @StringRes val arabic: Int,
     @StringRes val topic: Int,
@@ -45,6 +52,47 @@ object DhikrCatalog {
         DhikrItem(R.string.dhikr_tasbih100, R.string.dhikr_tasbih100_meaning, R.string.dhikr_src_tasbih100, 100),
         DhikrItem(R.string.dhikr_kalimat, R.string.dhikr_kalimat_meaning, R.string.dhikr_src_kalimat, 3),
     )
+
+    private val sleepWake = listOf(
+        DhikrItem(R.string.lib_bismika_amut, R.string.lib_bismika_amut_meaning, R.string.lib_bismika_amut_src, 1),
+        DhikrItem(R.string.lib_bismika_rabbi, R.string.lib_bismika_rabbi_meaning, R.string.lib_bismika_rabbi_src, 1),
+        DhikrItem(R.string.lib_qini, R.string.lib_qini_meaning, R.string.lib_qini_src, 1),
+        DhikrItem(R.string.lib_atamana, R.string.lib_atamana_meaning, R.string.lib_atamana_src, 1),
+        DhikrItem(R.string.lib_ahyana, R.string.lib_ahyana_meaning, R.string.lib_ahyana_src, 1),
+        DhikrItem(R.string.lib_afani, R.string.lib_afani_meaning, R.string.lib_afani_src, 1),
+    )
+
+    private val worry = listOf(
+        DhikrItem(R.string.lib_abduka, R.string.lib_abduka_meaning, R.string.lib_abduka_src, 1),
+        DhikrItem(R.string.lib_hamm, R.string.lib_hamm_meaning, R.string.lib_hamm_src, 1),
+        DhikrItem(R.string.lib_adzim_halim, R.string.lib_adzim_halim_meaning, R.string.lib_adzim_halim_src, 1),
+        DhikrItem(R.string.lib_rahmataka, R.string.lib_rahmataka_meaning, R.string.lib_rahmataka_src, 1),
+        DhikrItem(R.string.lib_yunus, R.string.lib_yunus_meaning, R.string.lib_yunus_src, 1),
+        DhikrItem(R.string.lib_allah_rabbi, R.string.lib_allah_rabbi_meaning, R.string.lib_allah_rabbi_src, 1),
+        DhikrItem(R.string.lib_sahl, R.string.lib_sahl_meaning, R.string.lib_sahl_src, 1),
+        DhikrItem(R.string.lib_qadar, R.string.lib_qadar_meaning, R.string.lib_qadar_src, 1),
+    )
+
+    private val forgiveness = listOf(
+        DhikrItem(R.string.lib_zalamna, R.string.lib_zalamna_meaning, R.string.lib_zalamna_src, 1),
+        DhikrItem(R.string.dhikr_istighfar, R.string.dhikr_istighfar_meaning, R.string.dhikr_src_istighfar, 1),
+        DhikrItem(R.string.lib_astaghfirullah, R.string.lib_astaghfirullah_meaning, R.string.lib_astaghfirullah_src, 3),
+        DhikrItem(R.string.lib_astaghfir_azim, R.string.lib_astaghfir_azim_meaning, R.string.lib_astaghfir_azim_src, 1),
+    )
+
+    private val protection = listOf(
+        DhikrItem(R.string.lib_audzu, R.string.lib_audzu_meaning, R.string.lib_audzu_src, 1),
+        DhikrItem(R.string.lib_amantu, R.string.lib_amantu_meaning, R.string.lib_amantu_src, 1),
+        DhikrItem(R.string.lib_awwal, R.string.lib_awwal_meaning, R.string.lib_awwal_src, 1),
+        DhikrItem(R.string.lib_kalimat_ghadab, R.string.lib_kalimat_ghadab_meaning, R.string.lib_kalimat_ghadab_src, 1),
+    )
+
+    fun items(category: DhikrCategory): List<DhikrItem> = when (category) {
+        DhikrCategory.SLEEP_WAKE -> sleepWake
+        DhikrCategory.WORRY -> worry
+        DhikrCategory.FORGIVENESS -> forgiveness
+        DhikrCategory.PROTECTION -> protection
+    }
 
     fun items(session: DhikrSession): List<DhikrItem> = if (session == DhikrSession.MORNING) morning else evening
 

@@ -57,7 +57,7 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
 @Composable
-fun DhikrSessionRoot(session: DhikrSession, onBack: () -> Unit, vm: DhikrSessionViewModel = koinViewModel(parameters = { parametersOf(session) })) {
+fun DhikrSessionRoot(reading: DhikrReading, onBack: () -> Unit, vm: DhikrSessionViewModel = koinViewModel(parameters = { parametersOf(reading) })) {
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     DisposableEffect(Unit) {
@@ -69,12 +69,11 @@ fun DhikrSessionRoot(session: DhikrSession, onBack: () -> Unit, vm: DhikrSession
         val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
         vm.haptic.collect { vibrator.vibrate(VibrationEffect.createOneShot(40, VibrationEffect.DEFAULT_AMPLITUDE)) }
     }
-    DhikrSessionScreen(session, state, onTap = vm::tap, onSkip = vm::skip, onBack = onBack)
+    DhikrSessionScreen(reading.title, state, onTap = vm::tap, onSkip = vm::skip, onBack = onBack)
 }
 
 @Composable
-fun DhikrSessionScreen(session: DhikrSession, state: DhikrSessionState, onTap: () -> Unit, onSkip: () -> Unit, onBack: () -> Unit) {
-    val title = if (session == DhikrSession.MORNING) R.string.dhikr_morning_title else R.string.dhikr_evening_title
+fun DhikrSessionScreen(@androidx.annotation.StringRes title: Int, state: DhikrSessionState, onTap: () -> Unit, onSkip: () -> Unit, onBack: () -> Unit) {
     Column(
         Modifier.fillMaxSize().background(IzzahColors.Bg).statusBarsPadding().navigationBarsPadding()
             .padding(start = 24.dp, end = 24.dp, top = 22.dp, bottom = 28.dp),

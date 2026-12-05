@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,9 +34,18 @@ import com.iqbalansyori.izzah.designsystem.theme.IzzahShapes
 import com.iqbalansyori.izzah.designsystem.theme.IzzahType
 
 @Composable
-fun DhikrHubScreen(suggested: DhikrSession, doneToday: Set<DhikrSession>, onSession: (DhikrSession) -> Unit, onAfterPrayer: () -> Unit, onBack: () -> Unit) {
+fun DhikrHubScreen(
+    suggested: DhikrSession,
+    doneToday: Set<DhikrSession>,
+    isPlus: Boolean,
+    onSession: (DhikrSession) -> Unit,
+    onAfterPrayer: () -> Unit,
+    onCategory: (DhikrCategory) -> Unit,
+    onPaywall: () -> Unit,
+    onBack: () -> Unit,
+) {
     Column(
-        Modifier.fillMaxSize().background(IzzahColors.Bg).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 22.dp),
+        Modifier.fillMaxSize().background(IzzahColors.Bg).statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 22.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -49,12 +60,21 @@ fun DhikrHubScreen(suggested: DhikrSession, doneToday: Set<DhikrSession>, onSess
         )
         HubRow(R.string.dhikr_morning_title, R.string.dhikr_morning_desc, suggested == DhikrSession.MORNING, DhikrSession.MORNING in doneToday) { onSession(DhikrSession.MORNING) }
         HubRow(R.string.dhikr_evening_title, R.string.dhikr_evening_desc, suggested == DhikrSession.EVENING, DhikrSession.EVENING in doneToday) { onSession(DhikrSession.EVENING) }
-        HubRow(R.string.dzikir_title, R.string.dhikr_after_prayer_desc, false, false, onAfterPrayer)
+        HubRow(R.string.dzikir_title, R.string.dhikr_after_prayer_desc, false, false, onClick = onAfterPrayer)
+        Text(
+            stringResource(R.string.dhikr_hub_more).uppercase(),
+            Modifier.padding(start = 4.dp, top = 10.dp),
+            style = IzzahType.outfit(12.sp, FontWeight.SemiBold, tracking = .12f),
+            color = IzzahColors.Meta,
+        )
+        DhikrCategory.entries.forEach { c ->
+            HubRow(c.title, c.desc, false, false, locked = !isPlus) { if (isPlus) onCategory(c) else onPaywall() }
+        }
     }
 }
 
 @Composable
-private fun HubRow(title: Int, desc: Int, highlight: Boolean, done: Boolean, onClick: () -> Unit) {
+private fun HubRow(title: Int, desc: Int, highlight: Boolean, done: Boolean, locked: Boolean = false, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(IzzahShapes.R14).background(IzzahColors.Card)
             .border(1.dp, if (highlight) IzzahColors.Lavender.copy(alpha = .6f) else IzzahColors.Border, IzzahShapes.R14)
@@ -65,7 +85,9 @@ private fun HubRow(title: Int, desc: Int, highlight: Boolean, done: Boolean, onC
             Text(stringResource(title), style = IzzahType.outfit(18.sp, FontWeight.Bold))
             Text(stringResource(desc), style = IzzahType.outfit(13.5.sp, FontWeight.Normal), color = IzzahColors.Meta)
         }
-        if (done) {
+        if (locked) {
+            Text(stringResource(R.string.plus_badge), style = IzzahType.outfit(12.sp, FontWeight.SemiBold, tracking = .08f), color = IzzahColors.Lavender)
+        } else if (done) {
             Row(
                 Modifier.clip(IzzahShapes.R12).background(IzzahColors.Selected).padding(horizontal = 10.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically,

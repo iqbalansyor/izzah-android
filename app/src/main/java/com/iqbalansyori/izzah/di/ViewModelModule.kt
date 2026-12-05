@@ -37,7 +37,7 @@ val viewModelModule = module {
     viewModel { JedaViewModel(get(), get()) }
     viewModel { DzikirViewModel() }
     viewModel { DhikrHubViewModel(get(), get(), get()) }
-    viewModel { (session: DhikrSession) -> DhikrSessionViewModel(session, get(), get()) }
+    viewModel { (reading: com.iqbalansyori.izzah.presentation.dzikir.DhikrReading) -> DhikrSessionViewModel(reading, get(), get()) }
     viewModel { JurnalViewModel(get()) }
     viewModel { MulaiViewModel(get()) }
     viewModel { ProtectViewModel(get(), get()) { get<KeepRunningGuide>().shouldShow() } }
