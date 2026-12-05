@@ -29,6 +29,7 @@ import com.iqbalansyori.izzah.designsystem.theme.IzzahType
 // shared with the shield overlay (Task 31), where onDoa is null
 @Composable
 fun JedaContent(state: JedaState, onCalmer: () -> Unit, onDoa: (() -> Unit)?, modifier: Modifier = Modifier) {
+    val done = state.secondsLeft == 0
     Column(
         modifier.fillMaxSize().background(IzzahColors.Bg).statusBarsPadding().navigationBarsPadding()
             .padding(start = 28.dp, end = 28.dp, top = 40.dp, bottom = 44.dp),
@@ -37,12 +38,12 @@ fun JedaContent(state: JedaState, onCalmer: () -> Unit, onDoa: (() -> Unit)?, mo
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                pluralStringResource(R.plurals.jeda_header, state.secondsLeft, state.secondsLeft).uppercase(),
+                (if (done) stringResource(R.string.jeda_done_header) else pluralStringResource(R.plurals.jeda_header, state.secondsLeft, state.secondsLeft)).uppercase(),
                 style = IzzahType.outfit(12.5.sp, FontWeight.SemiBold, tracking = .18f),
                 color = IzzahColors.TextSecondary,
             )
             Text(
-                stringResource(R.string.jeda_reminder, state.kept),
+                if (done) stringResource(R.string.jeda_done_title) else stringResource(R.string.jeda_reminder, state.kept),
                 style = IzzahType.outfit(28.sp, FontWeight.Bold, tracking = -.02f, lineHeight = 1.15f),
                 textAlign = TextAlign.Center,
             )
@@ -69,7 +70,7 @@ fun JedaContent(state: JedaState, onCalmer: () -> Unit, onDoa: (() -> Unit)?, mo
                 color = IzzahColors.TextSecondary,
                 textAlign = TextAlign.Center,
             )
-            PrimaryButton(stringResource(R.string.jeda_calmer), onCalmer)
+            PrimaryButton(stringResource(if (done) R.string.jeda_done_cta else R.string.jeda_calmer), onCalmer)
             if (onDoa != null) GhostButton(stringResource(R.string.jeda_read_doa), onDoa)
         }
     }

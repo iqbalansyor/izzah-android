@@ -9,11 +9,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -25,11 +30,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.iqbalansyori.izzah.R
@@ -72,14 +77,16 @@ fun IzzahTabBar(current: TabDest, onSelect: (TabDest) -> Unit, onJeda: () -> Uni
     Row(
         Modifier
             .fillMaxWidth()
-            .height(92.dp)
-            .background(Color(0xF0121216))
-            .drawBehind { drawLine(IzzahColors.Text.copy(alpha = .07f), Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) }
+            .background(IzzahColors.Bg.copy(alpha = .94f))
+            .drawBehind { drawLine(IzzahColors.Text.copy(alpha = .12f), Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) }
+            .navigationBarsPadding()
+            .height(64.dp)
             .padding(start = 4.dp, end = 4.dp, top = 10.dp),
     ) {
         Tab(TabDest.HOME, current, onSelect)
         Tab(TabDest.PROGRESS, current, onSelect)
-        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        // unbounded: the raised button plus its label are taller than the bar, and a bounded Column would give the label zero height
+        Column(Modifier.weight(1f).wrapContentHeight(Alignment.Top, unbounded = true), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Box(
                 Modifier
                     .offset(y = (-30).dp)
@@ -98,3 +105,7 @@ fun IzzahTabBar(current: TabDest, onSelect: (TabDest) -> Unit, onJeda: () -> Uni
         Tab(TabDest.SETTINGS, current, onSelect)
     }
 }
+
+// bottom padding that keeps scrolling content clear of the tab bar, including the system navigation bar under it
+@Composable
+fun tabBarClearance(): Dp = 96.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()

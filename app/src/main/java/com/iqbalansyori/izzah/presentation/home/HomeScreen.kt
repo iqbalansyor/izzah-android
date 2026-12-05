@@ -41,6 +41,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.iqbalansyori.izzah.R
 import com.iqbalansyori.izzah.data.locale.LocaleFormats
 import com.iqbalansyori.izzah.designsystem.component.DayBars
+import com.iqbalansyori.izzah.designsystem.component.tabBarClearance
 import com.iqbalansyori.izzah.designsystem.component.StarLogo
 import com.iqbalansyori.izzah.designsystem.component.pressScale
 import com.iqbalansyori.izzah.designsystem.icons.IzzahGlyphs
@@ -83,7 +84,7 @@ fun HomeScreen(state: HomeState, onAction: (HomeAction) -> Unit, nav: HomeNav) {
 
     Column(
         Modifier.fillMaxSize().background(IzzahColors.Bg).statusBarsPadding().verticalScroll(rememberScrollState())
-            .padding(top = 28.dp, bottom = 120.dp),
+            .padding(top = 28.dp, bottom = tabBarClearance()),
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
         Header(state, formats, nav.onSettings)
@@ -234,6 +235,9 @@ private fun PrayerCard(state: HomeState, formats: LocaleFormats, modifier: Modif
             },
             style = IzzahType.outfit(17.sp, FontWeight.SemiBold, lineHeight = 1.2f),
         )
+        if (next != null && next.second == null) {
+            Text(stringResource(R.string.home_prayer_set_location), style = IzzahType.outfit(13.sp, FontWeight.Medium), color = IzzahColors.Lavender)
+        }
     }
 }
 

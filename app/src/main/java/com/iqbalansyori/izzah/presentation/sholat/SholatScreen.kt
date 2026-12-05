@@ -28,7 +28,8 @@ import androidx.compose.ui.unit.sp
 import com.iqbalansyori.izzah.R
 import com.iqbalansyori.izzah.data.locale.LocaleFormats
 import com.iqbalansyori.izzah.designsystem.component.BackButton
-import com.iqbalansyori.izzah.designsystem.component.IzzahChip
+import com.iqbalansyori.izzah.designsystem.component.GhostButton
+import com.iqbalansyori.izzah.designsystem.component.PrimaryButton
 import com.iqbalansyori.izzah.designsystem.icons.IzzahGlyphs
 import com.iqbalansyori.izzah.designsystem.theme.IzzahColors
 import com.iqbalansyori.izzah.designsystem.theme.IzzahShapes
@@ -57,17 +58,35 @@ fun SholatScreen(state: SholatState, onAction: (SholatAction) -> Unit, onBack: (
             }
             val today = state.today
             if (state.city != null && today != null) {
-                Text(
-                    stringResource(R.string.sholat_location, state.city, hijriLabel(today)),
-                    style = IzzahType.outfit(14.sp, FontWeight.Normal),
-                    color = IzzahColors.TextSecondary,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        stringResource(R.string.sholat_location, state.city, hijriLabel(today)),
+                        Modifier.weight(1f, fill = false),
+                        style = IzzahType.outfit(14.sp, FontWeight.Normal),
+                        color = IzzahColors.TextSecondary,
+                    )
+                    Text(
+                        stringResource(R.string.sholat_change_location),
+                        Modifier.clip(IzzahShapes.R14).clickable(role = Role.Button) { onAction(SholatAction.PickCity) }.padding(horizontal = 8.dp, vertical = 4.dp),
+                        style = IzzahType.outfit(14.sp, FontWeight.SemiBold),
+                        color = IzzahColors.Lavender,
+                    )
+                }
             }
         }
         if (state.city == null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                IzzahChip(stringResource(R.string.sholat_use_location), false, onUseLocation)
-                IzzahChip(stringResource(R.string.sholat_location_pick), false, { onAction(SholatAction.PickCity) })
+            Column(
+                Modifier.fillMaxWidth().clip(IzzahShapes.Card).background(IzzahColors.Card).border(1.dp, IzzahColors.Border, IzzahShapes.Card).padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(stringResource(R.string.sholat_set_location_title), style = IzzahType.outfit(17.sp, FontWeight.SemiBold))
+                Text(
+                    stringResource(R.string.sholat_set_location_body),
+                    style = IzzahType.outfit(14.sp, FontWeight.Normal, lineHeight = 1.5f),
+                    color = IzzahColors.TextSecondary,
+                )
+                PrimaryButton(stringResource(R.string.sholat_use_location), onUseLocation)
+                GhostButton(stringResource(R.string.sholat_location_pick), { onAction(SholatAction.PickCity) })
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -94,6 +113,6 @@ fun SholatScreen(state: SholatState, onAction: (SholatAction) -> Unit, onBack: (
         )
     }
     if (state.showCityPicker) {
-        CityPickerSheet(state.cities, { onAction(SholatAction.CityChosen(it)) }, { onAction(SholatAction.DismissPicker) })
+        CityPickerSheet(state.cities, { onAction(SholatAction.CityChosen(it)) }, { onAction(SholatAction.DismissPicker) }, onUseLocation)
     }
 }

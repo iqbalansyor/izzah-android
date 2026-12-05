@@ -22,7 +22,7 @@
     <string name="niat_opt_selfrespect">Harga diri</string>
     <string name="niat_note">Tersimpan hanya di HP-mu.</string>
     <string name="target_title">Pilih target pertamamu</string>
-    <string name="target_subtitle">Kami menghitung hari bebas pornomu. Terpeleset tidak menghapus hitungan.</string>
+    <string name="target_subtitle">Kami menghitung hari porn-free kamu. Terpeleset tidak menghapus hitungan.</string>
     <string name="target_7_title">Satu minggu</string>
     <string name="target_7_desc">Langkah pertama</string>
     <string name="target_30_title">Satu bulan</string>
@@ -80,7 +80,7 @@
     <string name="tab_settings">Pengaturan</string>
     <string name="home_greeting">Assalamu’alaikum</string>
     <string name="home_date_line">%1$s · %2$s</string>
-    <string name="home_hero_label">Bebas porno selama</string>
+    <string name="home_hero_label">Porn-free selama</string>
     <plurals name="home_hero_unit">
         <item quantity="one">hari</item>
         <item quantity="other">hari</item>
@@ -90,11 +90,12 @@
     <string name="home_shortcut_sholat">Sholat</string>
     <string name="home_shortcut_jurnal">Jurnal</string>
     <string name="home_shortcut_doa">Doa</string>
-    <string name="home_bars_caption">%1$d dari %2$d hari bebas porno menuju target pertamamu</string>
+    <string name="home_bars_caption">%1$d dari %2$d hari porn-free menuju target pertamamu</string>
     <string name="home_bars_hint">Ketuk batang untuk detail · lihat semua →</string>
     <string name="home_prayer_card">Sholat hari ini · %1$d/5</string>
     <string name="home_next_prayer">%1$s · %2$s</string>
     <string name="home_prayers_complete">Alhamdulillah, lengkap</string>
+    <string name="home_prayer_set_location">Ketuk untuk atur lokasi</string>
     <string name="home_dzikir_tag">Al-Ma’tsurat · 7 mnt</string>
     <string name="home_dzikir_card">Dzikir petang hari ini</string>
     <string name="home_dzikir_card_morning">Dzikir pagi hari ini</string>
@@ -115,12 +116,15 @@
         <item quantity="one">Jeda · %1$d detik</item>
         <item quantity="other">Jeda · %1$d detik</item>
     </plurals>
-    <string name="jeda_reminder">%1$d hari bebas porno sejauh ini. Dorongan ini akan lewat. Allah bersama orang-orang yang sabar.</string>
+    <string name="jeda_reminder">%1$d hari porn-free sejauh ini. Dorongan ini akan lewat. Allah bersama orang-orang yang sabar.</string>
     <string name="jeda_inhale">Tarik napas…</string>
     <string name="jeda_exhale">Hembuskan…</string>
     <string name="jeda_translit">Astaghfirullāh al-‘aẓīm · napas ke-%1$d</string>
     <string name="jeda_calmer">Aku sudah lebih tenang</string>
     <string name="jeda_read_doa">Baca doa perlindungan</string>
+    <string name="jeda_done_header">Jeda selesai</string>
+    <string name="jeda_done_title">Alhamdulillah. Kamu berhasil melewati dorongan ini.</string>
+    <string name="jeda_done_cta">Selesai</string>
     <string name="progress_title">Progres</string>
     <string name="progress_of_target">/ %1$d hari</string>
     <plurals name="progress_summary">
@@ -145,6 +149,9 @@
     <string name="sholat_footer">Check-in setelah sholat ikut membuat batang hari ini lebih tinggi.</string>
     <string name="sholat_location_pick">Pilih kota</string>
     <string name="sholat_use_location">Pakai lokasi sekarang</string>
+    <string name="sholat_set_location_title">Atur lokasimu</string>
+    <string name="sholat_set_location_body">Waktu shalat dihitung di HP-mu dari lokasimu. Tidak ada yang dikirim ke mana pun.</string>
+    <string name="sholat_change_location">Ubah</string>
     <string name="prayer_fajr">Subuh</string>
     <string name="prayer_dhuhr">Dzuhur</string>
     <string name="prayer_asr">Ashar</string>
@@ -171,7 +178,7 @@
     <string name="jurnal_entry_meta">%1$s · %2$s</string>
     <string name="jurnal_empty">Belum ada catatan. Tulisan pertamamu akan muncul di sini.</string>
     <string name="mulai_title">Terpeleset bukan akhir. Bertaubatlah dan mulai lagi.</string>
-    <string name="mulai_body">%1$d hari bebas pornomu tetap tercatat. Satu kali terpeleset tidak menghapusnya.</string>
+    <string name="mulai_body">%1$d hari porn-free kamu tetap tercatat. Satu kali terpeleset tidak menghapusnya.</string>
     <string name="mulai_step_1">Istighfar</string>
     <string name="mulai_step_1_desc">Astaghfirullāh, 3×</string>
     <string name="mulai_step_2">Wudhu &amp; sholat taubat</string>
@@ -216,9 +223,13 @@
     <string name="keeprun_battery">Lepas batas baterai</string>
     <string name="keeprun_done">Sudah kuatur</string>
     <string name="apppicker_title">Pilih aplikasi</string>
-    <string name="apppicker_suggested">Disarankan</string>
-    <string name="apppicker_all">Semua aplikasi</string>
+    <string name="apppicker_suggested">Disarankan untuk diblokir</string>
+    <string name="apppicker_all">Aplikasi lain (%1$d)</string>
     <string name="apppicker_search">Cari aplikasi</string>
+    <string name="apppicker_subtitle">Aplikasi yang paling sering diblokir ada di atas.</string>
+    <string name="apppicker_select_all">Pilih semua yang disarankan</string>
+    <string name="apppicker_clear_all">Batalkan yang disarankan</string>
+    <string name="apppicker_save_count">Simpan (%1$d)</string>
     <string name="slot_edit_from">Dari</string>
     <string name="slot_edit_to">Sampai</string>
     <string name="shield_label">Jam blokir · sampai %1$s</string>

@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.iqbalansyori.izzah.R
 import com.iqbalansyori.izzah.designsystem.component.GroupList
+import com.iqbalansyori.izzah.designsystem.component.tabBarClearance
 import com.iqbalansyori.izzah.designsystem.component.GroupRow
 import com.iqbalansyori.izzah.designsystem.component.IzzahSwitch
 import com.iqbalansyori.izzah.designsystem.theme.IzzahColors
@@ -52,7 +53,7 @@ fun SettingsScreen(state: SettingsUi, onAction: (SettingsAction) -> Unit, nav: S
     }
     Column(
         Modifier.fillMaxSize().background(IzzahColors.Bg).statusBarsPadding().verticalScroll(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 120.dp),
+            .padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = tabBarClearance()),
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
         Text(stringResource(R.string.settings_title), style = IzzahType.outfit(26.sp, FontWeight.Bold, tracking = -.02f))

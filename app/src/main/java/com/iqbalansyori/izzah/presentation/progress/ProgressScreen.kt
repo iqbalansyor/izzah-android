@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.iqbalansyori.izzah.R
 import com.iqbalansyori.izzah.data.locale.LocaleFormats
 import com.iqbalansyori.izzah.designsystem.component.ProgressGrid
+import com.iqbalansyori.izzah.designsystem.component.tabBarClearance
 import com.iqbalansyori.izzah.designsystem.theme.IzzahColors
 import com.iqbalansyori.izzah.designsystem.theme.IzzahShapes
 import com.iqbalansyori.izzah.designsystem.theme.IzzahType
@@ -50,7 +51,7 @@ fun ProgressScreen(state: ProgressState, onAction: (ProgressAction) -> Unit) {
     val formats = koinInject<LocaleFormats>()
     Column(
         Modifier.fillMaxSize().background(IzzahColors.Bg).statusBarsPadding().verticalScroll(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 120.dp),
+            .padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = tabBarClearance()),
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
         Text(stringResource(R.string.progress_title), style = IzzahType.outfit(26.sp, FontWeight.Bold, tracking = -.02f))

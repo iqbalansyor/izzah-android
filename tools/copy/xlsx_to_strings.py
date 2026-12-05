@@ -2,7 +2,7 @@
 import re, sys, pathlib
 from openpyxl import load_workbook
 
-NUMERIC = {"kept", "target", "n", "done", "seconds", "day", "slips", "step"}
+NUMERIC = {"kept", "target", "n", "done", "seconds", "day", "slips", "step", "count"}
 SINGULAR = {"days": "day", "apps": "app", "seconds": "second", "slips": "slip"}
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 

@@ -31,11 +31,18 @@ import com.iqbalansyori.izzah.designsystem.theme.IzzahType
 import com.iqbalansyori.izzah.domain.model.GeoPoint
 
 @Composable
-fun CityPickerSheet(cities: List<GeoPoint>, onChosen: (GeoPoint) -> Unit, onDismiss: () -> Unit) {
+fun CityPickerSheet(cities: List<GeoPoint>, onChosen: (GeoPoint) -> Unit, onDismiss: () -> Unit, onUseLocation: () -> Unit) {
     var query by remember { mutableStateOf("") }
     val shown = remember(query, cities) { cities.filter { it.label.contains(query.trim(), ignoreCase = true) } }
     IzzahSheet(onDismiss) {
         Text(stringResource(R.string.sholat_location_pick), style = IzzahType.outfit(22.sp, FontWeight.Bold))
+        Text(
+            stringResource(R.string.sholat_use_location),
+            Modifier.fillMaxWidth().clip(IzzahShapes.R14).background(IzzahColors.Inner)
+                .clickable(role = Role.Button) { onDismiss(); onUseLocation() }.padding(horizontal = 16.dp, vertical = 14.dp),
+            style = IzzahType.outfit(16.sp, FontWeight.SemiBold),
+            color = IzzahColors.Lavender,
+        )
         Box(Modifier.fillMaxWidth().clip(IzzahShapes.R14).background(IzzahColors.Inner).padding(horizontal = 16.dp, vertical = 14.dp)) {
             BasicTextField(
                 value = query,

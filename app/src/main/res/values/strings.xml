@@ -95,6 +95,7 @@
     <string name="home_prayer_card">Today\'s prayers · %1$d/5</string>
     <string name="home_next_prayer">%1$s · %2$s</string>
     <string name="home_prayers_complete">Alhamdulillah, all done</string>
+    <string name="home_prayer_set_location">Tap to set your location</string>
     <string name="home_dzikir_tag">Al-Ma’thurat · 7 min</string>
     <string name="home_dzikir_card">Today\'s evening dhikr</string>
     <string name="home_dzikir_card_morning">Today\'s morning dhikr</string>
@@ -121,6 +122,9 @@
     <string name="jeda_translit">Astaghfirullāh al-‘aẓīm · breath %1$d</string>
     <string name="jeda_calmer">I feel calmer now</string>
     <string name="jeda_read_doa">Read a dua for protection</string>
+    <string name="jeda_done_header">Pause complete</string>
+    <string name="jeda_done_title">Alhamdulillah. You got through this urge.</string>
+    <string name="jeda_done_cta">Done</string>
     <string name="progress_title">Progress</string>
     <string name="progress_of_target">/ %1$d days</string>
     <plurals name="progress_summary">
@@ -145,6 +149,9 @@
     <string name="sholat_footer">Checking in after each prayer makes today\'s bar taller.</string>
     <string name="sholat_location_pick">Choose city</string>
     <string name="sholat_use_location">Use current location</string>
+    <string name="sholat_set_location_title">Set your location</string>
+    <string name="sholat_set_location_body">Prayer times are calculated on your phone from your location. Nothing is sent anywhere.</string>
+    <string name="sholat_change_location">Change</string>
     <string name="prayer_fajr">Fajr</string>
     <string name="prayer_dhuhr">Dhuhr</string>
     <string name="prayer_asr">Asr</string>
@@ -216,9 +223,13 @@
     <string name="keeprun_battery">Remove battery limit</string>
     <string name="keeprun_done">All set</string>
     <string name="apppicker_title">Choose apps</string>
-    <string name="apppicker_suggested">Suggested</string>
-    <string name="apppicker_all">All apps</string>
+    <string name="apppicker_suggested">Recommended to block</string>
+    <string name="apppicker_all">Other apps (%1$d)</string>
     <string name="apppicker_search">Search apps</string>
+    <string name="apppicker_subtitle">The apps people block most often are at the top.</string>
+    <string name="apppicker_select_all">Select all recommended</string>
+    <string name="apppicker_clear_all">Clear recommended</string>
+    <string name="apppicker_save_count">Save (%1$d)</string>
     <string name="slot_edit_from">From</string>
     <string name="slot_edit_to">To</string>
     <string name="shield_label">Blocked hours · until %1$s</string>
