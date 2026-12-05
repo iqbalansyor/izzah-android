@@ -1,6 +1,7 @@
 package com.iqbalansyori.izzah.presentation.navigation
 
 import com.iqbalansyori.izzah.designsystem.component.TabDest
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrSession
 import kotlinx.serialization.Serializable
 
 const val EXTRA_DEEP_LINK = "izzah.deeplink"
@@ -20,6 +21,8 @@ const val EXTRA_DEEP_LINK = "izzah.deeplink"
 @Serializable data class MainRoute(val tab: TabDest = TabDest.HOME)
 @Serializable data object SholatRoute
 @Serializable data object DzikirRoute
+@Serializable data object DhikrHubRoute
+@Serializable data class DhikrSessionRoute(val session: DhikrSession)
 @Serializable data object DoaRoute
 @Serializable data object JurnalRoute
 @Serializable data object DisguiseRoute

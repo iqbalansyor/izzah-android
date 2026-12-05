@@ -61,6 +61,7 @@ import org.koin.compose.koinInject
 
 data class HomeNav(
     val onDzikir: () -> Unit,
+    val onDhikrHub: () -> Unit,
     val onSholat: () -> Unit,
     val onJurnal: () -> Unit,
     val onDoa: () -> Unit,
@@ -199,7 +200,7 @@ private fun Hero(state: HomeState, clock: String) {
 @Composable
 private fun Shortcuts(nav: HomeNav) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Shortcut(IzzahGlyphs.Dzikir, R.string.home_shortcut_dzikir, IzzahColors.Lavender, Modifier.weight(1f), nav.onDzikir)
+        Shortcut(IzzahGlyphs.Dzikir, R.string.home_shortcut_dzikir, IzzahColors.Lavender, Modifier.weight(1f), nav.onDhikrHub)
         Shortcut(IzzahGlyphs.Sholat, R.string.home_shortcut_sholat, IzzahColors.Blue, Modifier.weight(1f), nav.onSholat)
         Shortcut(IzzahGlyphs.Jurnal, R.string.home_shortcut_jurnal, IzzahColors.Lavender, Modifier.weight(1f), nav.onJurnal)
         Shortcut(IzzahGlyphs.Doa, R.string.home_shortcut_doa, IzzahColors.Blue, Modifier.weight(1f), nav.onDoa)

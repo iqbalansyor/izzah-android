@@ -5,6 +5,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK
 import com.iqbalansyori.izzah.data.prayer.CityCatalog
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrSession
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrSessionViewModel
 import com.iqbalansyori.izzah.presentation.dzikir.DzikirViewModel
 import com.iqbalansyori.izzah.presentation.data.DataViewModel
 import com.iqbalansyori.izzah.presentation.home.HomeViewModel
@@ -32,6 +34,7 @@ val viewModelModule = module {
     viewModel { ProgressViewModel(get(), get(), get(), get(), get()) }
     viewModel { JedaViewModel(get(), get()) }
     viewModel { DzikirViewModel() }
+    viewModel { (session: DhikrSession) -> DhikrSessionViewModel(session) }
     viewModel { JurnalViewModel(get()) }
     viewModel { MulaiViewModel(get()) }
     viewModel { ProtectViewModel(get(), get()) { get<KeepRunningGuide>().shouldShow() } }

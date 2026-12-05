@@ -32,6 +32,9 @@ import com.iqbalansyori.izzah.domain.repository.SettingsRepository
 import com.iqbalansyori.izzah.designsystem.component.TabDest
 import com.iqbalansyori.izzah.presentation.data.DataRoot
 import com.iqbalansyori.izzah.presentation.doa.DoaScreen
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrCatalog
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrHubScreen
+import com.iqbalansyori.izzah.presentation.dzikir.DhikrSessionRoot
 import com.iqbalansyori.izzah.presentation.dzikir.DzikirRoot
 import com.iqbalansyori.izzah.presentation.home.HomeNav
 import com.iqbalansyori.izzah.presentation.home.HomeRoot
@@ -54,6 +57,8 @@ import com.iqbalansyori.izzah.presentation.splash.SplashScreen
 import com.iqbalansyori.izzah.presentation.welcome.WelcomeScreen
 import com.iqbalansyori.izzah.presentation.unlock.UnlockRoot
 import kotlinx.coroutines.launch
+import com.iqbalansyori.izzah.domain.TimeSource
+import kotlinx.datetime.toLocalDateTime
 import org.koin.compose.koinInject
 
 @Composable
@@ -86,7 +91,7 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
         if (deepLink == null || locked || !onboardingDone) return@LaunchedEffect
         when (deepLink) {
             "sholat" -> nav.navigate(SholatRoute)
-            "dzikir" -> nav.navigate(DzikirRoute)
+            "dzikir" -> nav.navigate(DhikrHubRoute)
             "jurnal" -> nav.navigate(JurnalRoute)
         }
         onDeepLinkHandled()
@@ -131,6 +136,7 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
                     TabDest.HOME -> HomeRoot(
                         HomeNav(
                             onDzikir = { nav.navigate(DzikirRoute) },
+                            onDhikrHub = { nav.navigate(DhikrHubRoute) },
                             onSholat = { nav.navigate(SholatRoute) },
                             onJurnal = { nav.navigate(JurnalRoute) },
                             onDoa = { nav.navigate(DoaRoute) },
@@ -157,6 +163,18 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
             }
         }
         composable<SholatRoute> { SholatRoot(onBack = { nav.popBackStack() }) }
+        composable<DhikrHubRoute> {
+            val time = koinInject<TimeSource>()
+            DhikrHubScreen(
+                suggested = DhikrCatalog.suggested(time.now().toLocalDateTime(time.zone).hour),
+                onSession = { nav.navigate(DhikrSessionRoute(it)) },
+                onAfterPrayer = { nav.navigate(DzikirRoute) },
+                onBack = { nav.popBackStack() },
+            )
+        }
+        composable<DhikrSessionRoute> { entry ->
+            DhikrSessionRoot(entry.toRoute<DhikrSessionRoute>().session, onBack = { nav.popBackStack() })
+        }
         composable<DzikirRoute> { DzikirRoot(onBack = { nav.popBackStack() }) }
         composable<DoaRoute> { DoaScreen(onBack = { nav.popBackStack() }) }
         composable<JurnalRoute> { JurnalRoot(onBack = { nav.popBackStack() }) }
