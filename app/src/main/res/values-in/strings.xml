@@ -418,7 +418,8 @@
     <string name="paywall_perk_program_sub">Satu langkah kecil setiap hari. Hari yang terlewat menunggu.</string>
     <string name="paywall_perk_library">Perpustakaan doa &amp; dzikir</string>
     <string name="paywall_perk_library_sub">Bacaan untuk tidur, cemas, taubat, dan bisikan.</string>
-    <string name="paywall_more_coming">Cadangan otomatis menyusul untuk pelanggan Plus.</string>
+    <string name="paywall_perk_backup">Cadangan otomatis</string>
+    <string name="paywall_perk_backup_sub">Salinan terenkripsi tiap minggu ke folder pilihanmu.</string>
     <string name="paywall_plan_monthly">Bulanan</string>
     <string name="paywall_plan_monthly_sub">Berhenti kapan saja</string>
     <string name="paywall_plan_lifetime">Sekali bayar</string>
@@ -473,6 +474,13 @@
     <string name="data_import_wrong_pin">PIN cadangan tidak cocok.</string>
     <string name="data_export_done">Cadangan tersimpan.</string>
     <string name="data_import_cta">Pulihkan dari cadangan</string>
+    <string name="data_auto_title">Cadangan otomatis</string>
+    <string name="data_auto_desc">Seminggu sekali, salinan terenkripsi PIN disimpan ke folder yang kamu pilih. Lima terakhir disimpan.</string>
+    <string name="data_auto_cta">Pilih folder dan aktifkan</string>
+    <string name="data_auto_off_cta">Matikan</string>
+    <string name="data_auto_last">Cadangan terakhir: %1$s</string>
+    <string name="data_auto_never">Belum ada cadangan.</string>
+    <string name="data_auto_failed">Tidak bisa menulis ke folder itu. Pilih folder lain.</string>
     <string name="data_delete_title">Hapus semua data</string>
     <string name="data_delete_desc">Progres, jurnal, dan pengaturan akan hilang permanen.</string>
     <string name="data_delete_cta">Hapus data</string>

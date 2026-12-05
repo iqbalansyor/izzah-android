@@ -29,6 +29,8 @@ data class Settings(
     val plusDowngradeNotice: Boolean = false,
     val programStart: LocalDate? = null,
     val programDone: Set<Int> = emptySet(),
+    val autoBackupFolder: String? = null,
+    val autoBackupLast: Instant? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -42,7 +44,8 @@ data class Settings(
             hideInRecents == other.hideInRecents && location == other.location &&
             dhikrMorningDone == other.dhikrMorningDone && dhikrEveningDone == other.dhikrEveningDone &&
             isPlus == other.isPlus && plusDowngradeNotice == other.plusDowngradeNotice &&
-            programStart == other.programStart && programDone == other.programDone
+            programStart == other.programStart && programDone == other.programDone &&
+            autoBackupFolder == other.autoBackupFolder && autoBackupLast == other.autoBackupLast
     }
 
     override fun hashCode(): Int {
@@ -71,6 +74,8 @@ data class Settings(
         h = 31 * h + plusDowngradeNotice.hashCode()
         h = 31 * h + (programStart?.hashCode() ?: 0)
         h = 31 * h + programDone.hashCode()
+        h = 31 * h + (autoBackupFolder?.hashCode() ?: 0)
+        h = 31 * h + (autoBackupLast?.hashCode() ?: 0)
         return h
     }
 

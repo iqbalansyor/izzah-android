@@ -50,6 +50,20 @@ fun DataScreen(state: DataState, onAction: (DataAction) -> Unit, onBack: () -> U
             Card(stringResource(R.string.data_export_title), stringResource(R.string.data_export_desc)) {
                 PrimaryButton(stringResource(R.string.data_export_cta), { onAction(DataAction.StartExport) })
             }
+            Card(stringResource(R.string.data_auto_title), stringResource(R.string.data_auto_desc)) {
+                val last = state.autoLast?.let { formatWhen(it) }
+                if (state.autoOn) {
+                    Text(
+                        if (last != null) stringResource(R.string.data_auto_last, last) else stringResource(R.string.data_auto_never),
+                        style = IzzahType.outfit(14.sp, FontWeight.Medium),
+                    )
+                    if (state.autoFailed) Text(stringResource(R.string.data_auto_failed), style = IzzahType.outfit(14.sp, FontWeight.Normal), color = IzzahColors.Destructive)
+                    OutlineButton(stringResource(R.string.data_auto_off_cta), { onAction(DataAction.ToggleAuto) }, IzzahColors.TextSecondary)
+                } else {
+                    if (state.autoFailed) Text(stringResource(R.string.data_auto_failed), style = IzzahType.outfit(14.sp, FontWeight.Normal), color = IzzahColors.Destructive)
+                    PrimaryButton(stringResource(R.string.data_auto_cta), { onAction(DataAction.ToggleAuto) })
+                }
+            }
             Card(stringResource(R.string.data_delete_title), stringResource(R.string.data_delete_desc)) {
                 OutlineButton(stringResource(R.string.data_delete_cta), { onAction(DataAction.AskDelete) }, IzzahColors.Destructive)
             }
@@ -86,3 +100,6 @@ private fun Card(title: String, desc: String, action: @Composable () -> Unit) {
         action()
     }
 }
+
+private fun formatWhen(i: kotlinx.datetime.Instant): String =
+    java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(i.toEpochMilliseconds()))

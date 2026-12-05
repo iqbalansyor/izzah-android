@@ -50,6 +50,8 @@ object SettingsMapper {
         plusDowngradeNotice = p[SettingsKeys.plusDowngradeNotice] ?: defaults.plusDowngradeNotice,
         programStart = p[SettingsKeys.programStart]?.let { LocalDate.fromEpochDays(it.toInt()) },
         programDone = p[SettingsKeys.programDone]?.split(',')?.mapNotNull { it.toIntOrNull() }?.toSet().orEmpty(),
+        autoBackupFolder = p[SettingsKeys.autoBackupFolder],
+        autoBackupLast = p[SettingsKeys.autoBackupLast]?.let { kotlinx.datetime.Instant.fromEpochMilliseconds(it) },
     )
 
     fun write(p: MutablePreferences, s: Settings) {
@@ -78,6 +80,8 @@ object SettingsMapper {
         p[SettingsKeys.plusDowngradeNotice] = s.plusDowngradeNotice
         p.putOrRemove(SettingsKeys.programStart, s.programStart?.toEpochDays()?.toLong())
         p[SettingsKeys.programDone] = s.programDone.sorted().joinToString(",")
+        p.putOrRemove(SettingsKeys.autoBackupFolder, s.autoBackupFolder)
+        p.putOrRemove(SettingsKeys.autoBackupLast, s.autoBackupLast?.toEpochMilliseconds())
     }
 
     private fun <T> MutablePreferences.putOrRemove(key: Key<T>, value: T?) {

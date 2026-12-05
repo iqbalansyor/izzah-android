@@ -215,7 +215,7 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
             )
         }
         composable<PaywallRoute> { com.iqbalansyori.izzah.presentation.paywall.PaywallRoot(onClose = { nav.popBackStack() }) }
-        composable<DataRoute> { DataRoot(onBack = { nav.popBackStack() }) }
+        composable<DataRoute> { DataRoot(onBack = { nav.popBackStack() }, onPaywall = { nav.navigate(PaywallRoute) }) }
         composable<LanguageRoute> { LanguageRoot(onBack = { nav.popBackStack() }) }
         composable<TargetEditRoute> { TargetEditRoot(onBack = { nav.popBackStack() }) }
         composable<RemindersRoute> { RemindersRoot(onBack = { nav.popBackStack() }) }

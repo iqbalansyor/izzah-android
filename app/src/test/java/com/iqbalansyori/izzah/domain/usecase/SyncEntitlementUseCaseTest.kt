@@ -20,7 +20,7 @@ class SyncEntitlementUseCaseTest {
 
     private suspend fun run(entitlement: Entitlement, settings: Settings): FakeSettingsRepository {
         val repo = FakeSettingsRepository(settings)
-        val plus = PlusEntitlementUseCase(repo) { applied += it }
+        val plus = PlusEntitlementUseCase(repo, { applied += it })
         SyncEntitlementUseCase(FakeBillingRepository(entitlement), repo, plus)()
         return repo
     }

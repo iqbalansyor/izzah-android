@@ -418,7 +418,8 @@
     <string name="paywall_perk_program_sub">One small step a day. A missed day simply waits.</string>
     <string name="paywall_perk_library">Dua &amp; dhikr library</string>
     <string name="paywall_perk_library_sub">Readings for sleep, worry, repentance and whispers.</string>
-    <string name="paywall_more_coming">Automatic backups are coming for Plus members.</string>
+    <string name="paywall_perk_backup">Automatic backups</string>
+    <string name="paywall_perk_backup_sub">An encrypted copy every week in a folder you choose.</string>
     <string name="paywall_plan_monthly">Monthly</string>
     <string name="paywall_plan_monthly_sub">Cancel anytime</string>
     <string name="paywall_plan_lifetime">Lifetime</string>
@@ -473,6 +474,13 @@
     <string name="data_import_wrong_pin">The backup PIN doesn\'t match.</string>
     <string name="data_export_done">Backup saved.</string>
     <string name="data_import_cta">Restore from backup</string>
+    <string name="data_auto_title">Automatic backup</string>
+    <string name="data_auto_desc">Once a week an encrypted copy is saved to a folder you pick. The last five are kept.</string>
+    <string name="data_auto_cta">Choose a folder and turn on</string>
+    <string name="data_auto_off_cta">Turn off</string>
+    <string name="data_auto_last">Last backup: %1$s</string>
+    <string name="data_auto_never">No backup yet.</string>
+    <string name="data_auto_failed">Couldn\'t write to that folder. Pick another one.</string>
     <string name="data_delete_title">Delete all data</string>
     <string name="data_delete_desc">Your progress, journal and settings will be permanently erased.</string>
     <string name="data_delete_cta">Delete data</string>

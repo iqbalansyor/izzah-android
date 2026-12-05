@@ -27,8 +27,12 @@ kotlinxSerialization = "1.7.3"
 composeUiTest = "2024.10.00"
 espresso = "3.7.0"
 billing = "8.0.0"
+work = "2.10.1"
+documentfile = "1.0.1"
 
 [libraries]
+androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
+androidx-documentfile = { module = "androidx.documentfile:documentfile", version.ref = "documentfile" }
 billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "billing" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }

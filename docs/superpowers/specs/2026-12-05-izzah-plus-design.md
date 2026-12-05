@@ -1,6 +1,6 @@
 # Izzah Plus: design
 
-Status: draft for approval. Nothing is built yet.
+Status: implemented 2026-12-05 (all five features, debug fake billing), unpushed. Not verified: a real Play purchase (needs internal test track + licensed tester), the weekly auto-backup firing and restoring from an auto file, Indonesian UI visually, a real-phone run. Program, dua Arabic and topic texts still need a verifier. Program progress is not in the backup. Library route is gated in the UI only.
 
 ## Intent
 Izzah is free and anonymous. Plus is an optional paid layer that gives deeper self-understanding and more safety for the data, without touching the core recovery tools. The paid value must come from things a person feels after a few weeks of use (insights, a guided program) and from peace of mind (automatic backups).

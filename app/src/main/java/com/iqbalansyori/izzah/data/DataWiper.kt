@@ -5,6 +5,7 @@ import android.content.Intent
 import com.iqbalansyori.izzah.data.db.IzzahDatabase
 import com.iqbalansyori.izzah.data.disguise.DisguiseManager
 import com.iqbalansyori.izzah.data.security.KeystorePassphraseProvider
+import com.iqbalansyori.izzah.domain.backup.AutoBackupManager
 import com.iqbalansyori.izzah.domain.model.Disguise
 import com.iqbalansyori.izzah.domain.repository.BlockingController
 import com.iqbalansyori.izzah.domain.repository.ReminderScheduler
@@ -20,10 +21,12 @@ class DataWiper(
     private val disguise: DisguiseManager,
     private val reminders: ReminderScheduler,
     private val blocking: BlockingController,
+    private val autoBackup: AutoBackupManager,
 ) {
     suspend fun wipeAll() {
         blocking.stop()
         reminders.cancelAll()
+        autoBackup.disable()
         disguise.apply(Disguise.IZZAH)
         withContext(Dispatchers.IO) { db.clearAllTables() }
         settings.clear()

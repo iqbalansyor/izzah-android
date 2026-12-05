@@ -51,8 +51,8 @@ fun PaywallScreen(state: PaywallState, message: String?, onAction: (PaywallActio
                 Perk(R.string.paywall_perk_insights, R.string.paywall_perk_insights_sub)
                 Perk(R.string.paywall_perk_program, R.string.paywall_perk_program_sub)
                 Perk(R.string.paywall_perk_library, R.string.paywall_perk_library_sub)
+                Perk(R.string.paywall_perk_backup, R.string.paywall_perk_backup_sub)
             }
-            Text(stringResource(R.string.paywall_more_coming), style = IzzahType.outfit(13.sp, FontWeight.Normal, lineHeight = 1.45f), color = IzzahColors.Footnote)
 
             if (state.isPlus) {
                 Text(stringResource(R.string.paywall_active), style = IzzahType.outfit(16.sp, FontWeight.SemiBold), color = IzzahColors.Lavender)

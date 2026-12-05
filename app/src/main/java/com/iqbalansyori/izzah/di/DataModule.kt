@@ -10,6 +10,13 @@ import com.iqbalansyori.izzah.data.blocking.ServiceBlockingController
 import com.iqbalansyori.izzah.data.notify.AlarmReminderScheduler
 import com.iqbalansyori.izzah.BuildConfig
 import com.iqbalansyori.izzah.data.backup.BackupRepositoryImpl
+import com.iqbalansyori.izzah.data.backup.SafBackupFolder
+import com.iqbalansyori.izzah.data.backup.WorkAutoBackupScheduler
+import com.iqbalansyori.izzah.data.security.KeystorePinVault
+import com.iqbalansyori.izzah.domain.backup.AutoBackupManager
+import com.iqbalansyori.izzah.domain.backup.AutoBackupRunner
+import com.iqbalansyori.izzah.domain.backup.AutoBackupScheduler
+import com.iqbalansyori.izzah.domain.backup.PinVault
 import com.iqbalansyori.izzah.data.billing.FakeBillingRepository
 import com.iqbalansyori.izzah.data.billing.PlayBillingRepository
 import com.iqbalansyori.izzah.domain.repository.BillingRepository
@@ -60,11 +67,15 @@ val dataModule = module {
     single { AlarmReminderScheduler(androidContext(), get(), get(), get()) }
     single<ReminderScheduler> { get<AlarmReminderScheduler>() }
     single<BlockingController> { ServiceBlockingController(androidContext(), get(), get(), get()) }
-    single { DataWiper(androidContext(), get(), get(), get(), get(), get(), get()) }
+    single<PinVault> { KeystorePinVault(androidContext()) }
+    single<AutoBackupScheduler> { WorkAutoBackupScheduler(androidContext()) }
+    single { AutoBackupManager(get(), get(), get()) }
+    single { AutoBackupRunner(get(), get(), get(), get()) { SafBackupFolder.open(androidContext(), it) } }
+    single { DataWiper(androidContext(), get(), get(), get(), get(), get(), get(), get()) }
     single<SettingsRepository> { SettingsRepositoryImpl(androidContext().settingsStore) }
     // debug builds run the fake so the paywall works without Play; release always talks to real Play Billing
     single<BillingRepository> { if (BuildConfig.DEBUG) FakeBillingRepository() else PlayBillingRepository(androidContext()) }
-    single { PlusEntitlementUseCase(get()) { get<DisguiseManager>().apply(it) } }
+    single { PlusEntitlementUseCase(get(), { get<DisguiseManager>().apply(it) }) { get<AutoBackupManager>().disable() } }
     single { SyncEntitlementUseCase(get(), get(), get()) }
     single<DayLogStore> { DayLogStoreImpl(get()) }
     single { JournalRepositoryImpl(get(), get()) } binds arrayOf(JournalRepository::class, JournalDayStore::class)

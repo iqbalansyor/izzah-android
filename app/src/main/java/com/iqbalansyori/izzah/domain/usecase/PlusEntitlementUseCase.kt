@@ -6,6 +6,7 @@ import com.iqbalansyori.izzah.domain.repository.SettingsRepository
 class PlusEntitlementUseCase(
     private val settings: SettingsRepository,
     private val applyDisguise: (Disguise) -> Unit,
+    private val stopAutoBackup: suspend () -> Unit = {},
 ) {
     suspend fun subscribe() {
         settings.update { it.copy(isPlus = true, plusDowngradeNotice = false) }
@@ -13,6 +14,7 @@ class PlusEntitlementUseCase(
 
     // a lapsed subscriber must not keep Plus-only state: the launcher goes back to the default icon
     suspend fun downgrade() {
+        stopAutoBackup()
         val hadDisguise = settings.current().disguise != Disguise.IZZAH
         if (hadDisguise) applyDisguise(Disguise.IZZAH)
         settings.update { it.copy(isPlus = false, disguise = Disguise.IZZAH, plusDowngradeNotice = hadDisguise || it.plusDowngradeNotice) }

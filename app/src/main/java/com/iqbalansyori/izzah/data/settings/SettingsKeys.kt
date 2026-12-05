@@ -31,4 +31,6 @@ object SettingsKeys {
     val plusDowngradeNotice = booleanPreferencesKey("plus_downgrade_notice")
     val programStart = longPreferencesKey("program_start_epoch_day")
     val programDone = stringPreferencesKey("program_done_days")
+    val autoBackupFolder = stringPreferencesKey("auto_backup_folder")
+    val autoBackupLast = longPreferencesKey("auto_backup_last_ms")
 }

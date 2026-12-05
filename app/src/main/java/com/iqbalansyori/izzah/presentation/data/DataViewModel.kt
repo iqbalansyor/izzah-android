@@ -5,7 +5,15 @@ import androidx.lifecycle.viewModelScope
 import com.iqbalansyori.izzah.data.DataWiper
 import com.iqbalansyori.izzah.data.security.BackupError
 import com.iqbalansyori.izzah.domain.TimeSource
+import com.iqbalansyori.izzah.domain.backup.AutoBackupManager
+import com.iqbalansyori.izzah.domain.backup.AutoBackupOutcome
+import com.iqbalansyori.izzah.domain.backup.AutoBackupRunner
 import com.iqbalansyori.izzah.domain.repository.BackupRepository
+import com.iqbalansyori.izzah.domain.repository.SettingsRepository
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.datetime.Instant
 import com.iqbalansyori.izzah.domain.today
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -25,6 +33,10 @@ data class DataState(
     val pinError: Boolean = false,
     val confirmDelete: Boolean = false,
     val exportDone: Boolean = false,
+    val isPlus: Boolean = false,
+    val autoOn: Boolean = false,
+    val autoLast: Instant? = null,
+    val autoFailed: Boolean = false,
 )
 
 sealed interface DataAction {
@@ -36,28 +48,41 @@ sealed interface DataAction {
     data object DismissDelete : DataAction
     data object ConfirmDelete : DataAction
     data object ToastShown : DataAction
+    data object ToggleAuto : DataAction
+    data class FolderPicked(val uri: String?) : DataAction
 }
 
 sealed interface DataEvent {
     data class CreateFile(val name: String) : DataEvent
+    data object PickFolder : DataEvent
+    data object OpenPaywall : DataEvent
 }
 
 class DataViewModel(
     private val backup: BackupRepository,
     private val wiper: DataWiper,
     private val time: TimeSource,
+    private val settings: SettingsRepository,
+    private val autoBackup: AutoBackupManager,
+    private val runner: AutoBackupRunner,
 ) : ViewModel() {
     private val _state = MutableStateFlow(DataState())
-    val state: StateFlow<DataState> = _state.asStateFlow()
+    val state: StateFlow<DataState> = combine(_state, settings.settings) { l, s ->
+        l.copy(isPlus = s.isPlus, autoOn = s.autoBackupFolder != null, autoLast = s.autoBackupLast)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, DataState())
 
     private val _events = Channel<DataEvent>(Channel.BUFFERED)
     val events: Flow<DataEvent> = _events.receiveAsFlow()
 
     private var pending: ByteArray? = null
+    private var autoPurpose = false
+    private var pendingPin: String? = null
 
     fun onAction(a: DataAction) {
         when (a) {
-            DataAction.StartExport -> _state.update { it.copy(pinSheet = true, entry = "", pinError = false) }
+            DataAction.StartExport -> { autoPurpose = false; _state.update { it.copy(pinSheet = true, entry = "", pinError = false) } }
+            DataAction.ToggleAuto -> toggleAuto()
+            is DataAction.FolderPicked -> folderPicked(a.uri)
             DataAction.DismissPin -> _state.update { it.copy(pinSheet = false, entry = "", pinError = false) }
             DataAction.Delete -> _state.update { it.copy(entry = it.entry.dropLast(1), pinError = false) }
             is DataAction.Digit -> digit(a.d)
@@ -76,7 +101,14 @@ class DataViewModel(
         if (entry.length < 4) return
         viewModelScope.launch {
             try {
-                pending = backup.export(entry)
+                val bytes = backup.export(entry)
+                if (autoPurpose) {
+                    pendingPin = entry
+                    _state.update { it.copy(pinSheet = false, entry = "") }
+                    _events.send(DataEvent.PickFolder)
+                    return@launch
+                }
+                pending = bytes
                 _state.update { it.copy(pinSheet = false, entry = "") }
                 val c = time.today()
                 _events.send(DataEvent.CreateFile("backup-%04d%02d%02d.bin".format(c.year, c.monthNumber, c.dayOfMonth)))
@@ -92,6 +124,26 @@ class DataViewModel(
         val ok = withContext(Dispatchers.IO) { open()?.use { it.write(bytes) } != null }
         pending = null
         if (ok) _state.update { it.copy(exportDone = true) }
+    }
+
+    private fun toggleAuto() {
+        val s = state.value
+        when {
+            s.autoOn -> viewModelScope.launch { autoBackup.disable() }
+            !s.isPlus -> viewModelScope.launch { _events.send(DataEvent.OpenPaywall) }
+            else -> { autoPurpose = true; _state.update { it.copy(pinSheet = true, entry = "", pinError = false) } }
+        }
+    }
+
+    private fun folderPicked(uri: String?) {
+        val pin = pendingPin
+        pendingPin = null
+        if (uri == null || pin == null) return
+        viewModelScope.launch {
+            autoBackup.enable(pin, uri)
+            val ok = runner.run() == AutoBackupOutcome.DONE
+            _state.update { it.copy(autoFailed = !ok) }
+        }
     }
 
     fun discardPending() {

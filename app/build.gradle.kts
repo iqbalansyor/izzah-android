@@ -86,6 +86,8 @@ dependencies {
     implementation(libs.androidx.sqlite)
     implementation(libs.adhan)
     implementation(libs.billing.ktx)
+    implementation(libs.androidx.work.runtime)
+    implementation(libs.androidx.documentfile)
     implementation(libs.androidx.lifecycle.process)
 
     implementation(libs.kotlinx.datetime)
