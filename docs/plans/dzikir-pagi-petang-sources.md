@@ -26,3 +26,11 @@ Evening wording: replace "Ashbahna wa ashbahal mulku" with "Amsaynaa wa amsal mu
 - Reference numbers marked "position match" were paired to items by list position, not an explicit label; confirm each against the hadith book.
 - tafsirweb #7 is "Allahumma inni as'alukal 'afwa" (a different du'a) and could replace the missing 'afini item.
 - Source line shown in the app: keep it short ("HR. Muslim"), no grading claims unless the verifier confirms.
+
+## Update: catalog now built from rumaysho.com
+Texts, transliteration and Indonesian meanings in the app come from https://rumaysho.com/1636-bacaan-dzikir-pagi.html and https://rumaysho.com/1638-bacaan-dzikir-petang.html (copied by script, not retyped). English meanings are our own draft translations. Morning has 12 items, evening 13 (adds "A'udzu bikalimatillahit-taammaat"). Skipped from the source: items 7, 8, 12 (morning-only fitrah), 14, 15, 16, 17 (after Subuh prayer), 18.
+
+Open points for the verifier:
+- Rumaysho's Indonesian translation and transliteration are their own writing: get permission or replace before a public release.
+- Time windows: Rumaysho puts evening dhikr from Maghrib to midnight; the app currently switches to evening at Asr.
+- Ayat Kursi in the Uthmani text renders with imperfect mark placement in Amiri; consider bundling Amiri Quran.

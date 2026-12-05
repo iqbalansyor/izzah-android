@@ -30,6 +30,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -102,7 +108,13 @@ private fun SegmentBar(state: DhikrSessionState) {
 private fun ItemContent(state: DhikrSessionState, item: DhikrItem, onTap: () -> Unit, onSkip: () -> Unit, modifier: Modifier) {
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.SpaceBetween) {
         Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()),
+            Modifier.weight(1f)
+                .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+                .drawWithContent {
+                    drawContent()
+                    drawRect(Brush.verticalGradient(0.9f to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn)
+                }
+                .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
         ) {
@@ -111,8 +123,9 @@ private fun ItemContent(state: DhikrSessionState, item: DhikrItem, onTap: () -> 
                 style = IzzahType.outfit(13.sp, FontWeight.SemiBold, tracking = .06f),
                 color = IzzahColors.TextSecondary,
             )
-            Text(stringResource(item.arabic), Modifier.padding(top = 22.dp, bottom = 6.dp), style = IzzahType.arabic(40.sp), textAlign = TextAlign.Center)
-            Text(stringResource(item.translit), style = IzzahType.outfit(18.sp, FontWeight.SemiBold), textAlign = TextAlign.Center)
+            val arabic = stringResource(item.arabic)
+            Text(arabic, Modifier.padding(top = 22.dp, bottom = 6.dp), style = IzzahType.arabic(arabicSize(arabic.length)), textAlign = TextAlign.Center)
+            item.translit?.let { Text(stringResource(it), style = IzzahType.outfit(16.sp, FontWeight.SemiBold, lineHeight = 1.4f), textAlign = TextAlign.Center) }
             Text(stringResource(item.meaning), style = IzzahType.outfit(14.sp, FontWeight.Normal, lineHeight = 1.45f), color = IzzahColors.Meta, textAlign = TextAlign.Center)
             Text(stringResource(item.source), style = IzzahType.outfit(12.sp, FontWeight.Medium), color = IzzahColors.Footnote, textAlign = TextAlign.Center)
         }
@@ -149,4 +162,11 @@ private fun DoneContent(onBack: () -> Unit, modifier: Modifier) {
         )
         PrimaryButton(stringResource(R.string.dhikr_done_cta), onBack, Modifier.fillMaxWidth())
     }
+}
+
+private fun arabicSize(length: Int) = when {
+    length > 250 -> 24.sp
+    length > 120 -> 28.sp
+    length > 50 -> 34.sp
+    else -> 40.sp
 }

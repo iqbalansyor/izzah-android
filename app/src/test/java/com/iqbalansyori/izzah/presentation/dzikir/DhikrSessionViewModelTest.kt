@@ -28,21 +28,27 @@ class DhikrSessionViewModelTest {
     private val vm = DhikrSessionViewModel(DhikrSession.MORNING, settings, time)
     private val repeats = DhikrCatalog.items(DhikrSession.MORNING).map { it.repeat }
 
+    private val multi = repeats.indexOfFirst { it > 1 }
+
+    private fun goToMulti() = repeat(multi) { vm.skip() }
+
     @Test
     fun `taps count up and advance after the item's repeat`() {
-        repeat(repeats[0] - 1) { vm.tap() }
-        assertThat(vm.state.value.index).isEqualTo(0)
-        assertThat(vm.state.value.count).isEqualTo(repeats[0] - 1)
+        goToMulti()
+        repeat(repeats[multi] - 1) { vm.tap() }
+        assertThat(vm.state.value.index).isEqualTo(multi)
+        assertThat(vm.state.value.count).isEqualTo(repeats[multi] - 1)
         vm.tap()
-        assertThat(vm.state.value.index).isEqualTo(1)
+        assertThat(vm.state.value.index).isEqualTo(multi + 1)
         assertThat(vm.state.value.count).isEqualTo(0)
     }
 
     @Test
     fun `skip moves on and resets the count`() {
+        goToMulti()
         vm.tap()
         vm.skip()
-        assertThat(vm.state.value.index).isEqualTo(1)
+        assertThat(vm.state.value.index).isEqualTo(multi + 1)
         assertThat(vm.state.value.count).isEqualTo(0)
     }
 
