@@ -7,7 +7,8 @@ Env: `JAVA_HOME=$(/usr/libexec/java_home -v 17)`; emulator `emulator-5554` (see 
 Reference implementation to port from (same author, same patterns): `~/Documents/project/noor-app/app/src/main/java/com/iqbalansyori/noor/`
 `domain/model/Billing.kt`, `domain/repository/BillingRepository.kt`, `data/billing/PlayBillingRepository.kt`, `data/billing/FakeBillingRepository.kt`, `domain/usecase/SyncEntitlementUseCase.kt`, `domain/usecase/PlusEntitlementUseCase.kt`, `domain/util/BillingConfig.kt`, `presentation/paywall/*`, `presentation/components/PlanRow.kt`.
 
-## Phase 1: Billing, entitlement, paywall, disguise gate (do first, ships alone)
+## Phase 1: Billing, entitlement, paywall, disguise gate (DONE 2026-12-05, unpushed)
+Built as planned. Differences: no Progress soft card yet (moves to Phase 2 with insights); paywall lists only the disguise perk plus a "more coming" line until the other features ship; `SyncEntitlementUseCase` also resets a restored disguise when the install is not Plus. Verified on emulator with the debug fake (Settings row, locked tiles, paywall, fake purchase unlocks tiles) and 155 unit tests. Real Play flow unverified (needs internal test track).
 
 **T1. Dependency + domain types.**
 - Add `billing = "8.0.0"` and `billing-ktx` to `gradle/libs.versions.toml`; `implementation(libs.billing.ktx)` in `app/build.gradle.kts`.

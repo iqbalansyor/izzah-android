@@ -1,6 +1,7 @@
 package com.iqbalansyori.izzah.presentation.settings
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,7 +36,8 @@ fun RemindersRoot(onBack: () -> Unit, vm: SettingsViewModel = koinViewModel()) {
 }
 
 @Composable
-fun DisguiseRoot(onBack: () -> Unit, vm: SettingsViewModel = koinViewModel()) {
+fun DisguiseRoot(onBack: () -> Unit, onPaywall: () -> Unit, vm: SettingsViewModel = koinViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { vm.events.collect { if (it == SettingsEvent.OpenPaywall) onPaywall() } }
     com.iqbalansyori.izzah.presentation.disguise.DisguiseScreen(state, vm::onAction, onBack)
 }

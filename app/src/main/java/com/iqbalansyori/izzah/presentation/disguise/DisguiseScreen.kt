@@ -49,10 +49,11 @@ fun DisguiseScreen(state: SettingsUi, onAction: (SettingsAction) -> Unit, onBack
             BackButton(onBack)
             Text(stringResource(R.string.disguise_title), style = IzzahType.outfit(22.sp, FontWeight.Bold))
         }
+        if (!state.isPlus) Text(stringResource(R.string.disguise_locked_note), style = IzzahType.outfit(14.sp, FontWeight.SemiBold), color = IzzahColors.Lavender)
         Text(stringResource(R.string.disguise_desc), style = IzzahType.outfit(15.sp, FontWeight.Normal, lineHeight = 1.5f), color = IzzahColors.TextSecondary)
         Disguise.entries.chunked(2).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { d -> Tile(d, d == state.disguise, Modifier.weight(1f)) { onAction(SettingsAction.SetDisguise(d)) } }
+                row.forEach { d -> Tile(d, d == state.disguise, d != Disguise.IZZAH && !state.isPlus, Modifier.weight(1f)) { onAction(SettingsAction.SetDisguise(d)) } }
             }
         }
         Text(stringResource(R.string.disguise_footer), style = IzzahType.outfit(13.sp, FontWeight.Normal, lineHeight = 1.45f), color = IzzahColors.Footnote)
@@ -60,7 +61,7 @@ fun DisguiseScreen(state: SettingsUi, onAction: (SettingsAction) -> Unit, onBack
 }
 
 @Composable
-private fun Tile(d: Disguise, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun Tile(d: Disguise, selected: Boolean, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(22.dp)
     Column(
         modifier.clip(shape).background(IzzahColors.Card)
@@ -80,5 +81,6 @@ private fun Tile(d: Disguise, selected: Boolean, modifier: Modifier, onClick: ()
             if (glyph == null) StarLogo(40.dp, stroke = 2.dp) else Text(glyph, style = IzzahType.outfit(28.sp, FontWeight.Bold), color = fg)
         }
         Text(stringResource(d.label), style = IzzahType.outfit(15.sp, FontWeight.SemiBold))
+        if (locked) Text(stringResource(R.string.plus_badge), style = IzzahType.outfit(12.sp, FontWeight.SemiBold, tracking = .08f), color = IzzahColors.Lavender)
     }
 }

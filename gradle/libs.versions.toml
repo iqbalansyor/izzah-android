@@ -26,8 +26,10 @@ androidxTestRunner = "1.6.2"
 kotlinxSerialization = "1.7.3"
 composeUiTest = "2024.10.00"
 espresso = "3.7.0"
+billing = "8.0.0"
 
 [libraries]
+billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "billing" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }

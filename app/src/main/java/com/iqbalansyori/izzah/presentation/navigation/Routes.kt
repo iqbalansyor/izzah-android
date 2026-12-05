@@ -26,6 +26,7 @@ const val EXTRA_DEEP_LINK = "izzah.deeplink"
 @Serializable data object DoaRoute
 @Serializable data object JurnalRoute
 @Serializable data object DisguiseRoute
+@Serializable data object PaywallRoute
 @Serializable data object DataRoute
 @Serializable data object LanguageRoute
 @Serializable data object TargetEditRoute

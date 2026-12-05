@@ -2,6 +2,7 @@ package com.iqbalansyori.izzah.presentation.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.iqbalansyori.izzah.R
+import com.iqbalansyori.izzah.domain.BillingConfig
 import com.iqbalansyori.izzah.designsystem.component.GroupList
 import com.iqbalansyori.izzah.designsystem.component.tabBarClearance
 import com.iqbalansyori.izzah.designsystem.component.GroupRow
@@ -36,6 +38,7 @@ import com.iqbalansyori.izzah.presentation.common.label
 
 data class SettingsNav(
     val onDisguise: () -> Unit,
+    val onPlus: () -> Unit,
     val onTarget: () -> Unit,
     val onReminders: () -> Unit,
     val onSchedule: () -> Unit,
@@ -68,6 +71,31 @@ fun SettingsScreen(state: SettingsUi, onAction: (SettingsAction) -> Unit, nav: S
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(R.string.settings_profile_title), style = IzzahType.outfit(17.sp, FontWeight.SemiBold))
                 Text(stringResource(R.string.settings_profile_sub), style = IzzahType.outfit(13.sp, FontWeight.Normal), color = IzzahColors.Meta)
+            }
+        }
+        if (state.plusDowngradeNotice) {
+            Row(
+                Modifier.fillMaxWidth().clip(IzzahShapes.Group).background(IzzahColors.Card).padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.plus_downgrade_notice), Modifier.weight(1f), style = IzzahType.outfit(14.sp, FontWeight.Normal, lineHeight = 1.45f))
+                Text(
+                    stringResource(R.string.plus_downgrade_dismiss),
+                    Modifier.clickable { onAction(SettingsAction.DismissDowngradeNotice) }.padding(8.dp),
+                    style = IzzahType.outfit(14.sp, FontWeight.SemiBold), color = IzzahColors.Lavender,
+                )
+            }
+        }
+        if (BillingConfig.PLUS_ENABLED) {
+            GroupList(null) {
+                GroupRow(
+                    stringResource(R.string.settings_plus_title),
+                    value = if (state.isPlus) stringResource(R.string.settings_plus_active) else null,
+                    chevron = true,
+                    onClick = nav.onPlus,
+                    divider = false,
+                )
             }
         }
         GroupList(stringResource(R.string.settings_group_privacy)) {

@@ -42,11 +42,13 @@ class IzzahApp : Application() {
         scope.launch {
             settings.settings.map { Triple(it.lockedPackages, it.slots, it.lockMode) }.distinctUntilChanged().collect { blocking.evaluate() }
         }
+        val syncEntitlement = get<com.iqbalansyori.izzah.domain.usecase.SyncEntitlementUseCase>()
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStop(owner: LifecycleOwner) = lock.onBackground()
 
             override fun onStart(owner: LifecycleOwner) {
                 scope.launch { lock.onForeground(settings.current().pinHash != null) }
+                scope.launch { syncEntitlement() }
             }
         })
     }

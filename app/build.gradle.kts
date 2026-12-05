@@ -85,6 +85,7 @@ dependencies {
     implementation(libs.sqlcipher.android)
     implementation(libs.androidx.sqlite)
     implementation(libs.adhan)
+    implementation(libs.billing.ktx)
     implementation(libs.androidx.lifecycle.process)
 
     implementation(libs.kotlinx.datetime)

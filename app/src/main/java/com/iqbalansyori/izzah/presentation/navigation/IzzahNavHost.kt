@@ -155,6 +155,7 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
                     TabDest.SETTINGS -> SettingsRoot(
                         SettingsNav(
                             onDisguise = { nav.navigate(DisguiseRoute) },
+                            onPlus = { nav.navigate(PaywallRoute) },
                             onTarget = { nav.navigate(TargetEditRoute) },
                             onReminders = { nav.navigate(RemindersRoute) },
                             onSchedule = { selectTab(TabDest.PROTECT) },
@@ -185,7 +186,8 @@ fun IzzahNavHost(deepLink: String?, onDeepLinkHandled: () -> Unit = {}) {
         composable<DzikirRoute> { DzikirRoot(onBack = { nav.popBackStack() }) }
         composable<DoaRoute> { DoaScreen(onBack = { nav.popBackStack() }) }
         composable<JurnalRoute> { JurnalRoot(onBack = { nav.popBackStack() }) }
-        composable<DisguiseRoute> { DisguiseRoot(onBack = { nav.popBackStack() }) }
+        composable<DisguiseRoute> { DisguiseRoot(onBack = { nav.popBackStack() }, onPaywall = { nav.navigate(PaywallRoute) }) }
+        composable<PaywallRoute> { com.iqbalansyori.izzah.presentation.paywall.PaywallRoot(onClose = { nav.popBackStack() }) }
         composable<DataRoute> { DataRoot(onBack = { nav.popBackStack() }) }
         composable<LanguageRoute> { LanguageRoot(onBack = { nav.popBackStack() }) }
         composable<TargetEditRoute> { TargetEditRoot(onBack = { nav.popBackStack() }) }

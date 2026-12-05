@@ -8,7 +8,14 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.iqbalansyori.izzah.data.DataWiper
 import com.iqbalansyori.izzah.data.blocking.ServiceBlockingController
 import com.iqbalansyori.izzah.data.notify.AlarmReminderScheduler
+import com.iqbalansyori.izzah.BuildConfig
 import com.iqbalansyori.izzah.data.backup.BackupRepositoryImpl
+import com.iqbalansyori.izzah.data.billing.FakeBillingRepository
+import com.iqbalansyori.izzah.data.billing.PlayBillingRepository
+import com.iqbalansyori.izzah.domain.repository.BillingRepository
+import com.iqbalansyori.izzah.domain.usecase.PlusEntitlementUseCase
+import com.iqbalansyori.izzah.domain.usecase.SyncEntitlementUseCase
+import com.iqbalansyori.izzah.data.disguise.DisguiseManager
 import com.iqbalansyori.izzah.data.backup.BackupStore
 import com.iqbalansyori.izzah.data.backup.DbBackupStore
 import com.iqbalansyori.izzah.data.db.IzzahDatabase
@@ -55,6 +62,10 @@ val dataModule = module {
     single<BlockingController> { ServiceBlockingController(androidContext(), get(), get(), get()) }
     single { DataWiper(androidContext(), get(), get(), get(), get(), get(), get()) }
     single<SettingsRepository> { SettingsRepositoryImpl(androidContext().settingsStore) }
+    // debug builds run the fake so the paywall works without Play; release always talks to real Play Billing
+    single<BillingRepository> { if (BuildConfig.DEBUG) FakeBillingRepository() else PlayBillingRepository(androidContext()) }
+    single { PlusEntitlementUseCase(get()) { get<DisguiseManager>().apply(it) } }
+    single { SyncEntitlementUseCase(get(), get(), get()) }
     single<DayLogStore> { DayLogStoreImpl(get()) }
     single { JournalRepositoryImpl(get(), get()) } binds arrayOf(JournalRepository::class, JournalDayStore::class)
     single<JourneyRepository> { JourneyRepositoryImpl(get(), get(), get(), get()) }

@@ -103,3 +103,13 @@ class FakeInstalledApps(private val labels: Map<String, String> = emptyMap()) : 
     override fun icon(pkg: String): android.graphics.drawable.Drawable? = null
     override fun label(pkg: String): String? = labels[pkg]
 }
+
+class FakeBillingRepository(initial: com.iqbalansyori.izzah.domain.model.Entitlement = com.iqbalansyori.izzah.domain.model.Entitlement.Unknown) :
+    com.iqbalansyori.izzah.domain.repository.BillingRepository {
+    val entitlement = MutableStateFlow(initial)
+    override fun observeProducts(): Flow<List<com.iqbalansyori.izzah.domain.model.PlusProduct>> = MutableStateFlow(emptyList())
+    override fun observeEntitlement(): Flow<com.iqbalansyori.izzah.domain.model.Entitlement> = entitlement
+    override suspend fun launchPurchase(activity: android.app.Activity, productId: String) = com.iqbalansyori.izzah.domain.model.PurchaseResult.Cancelled
+    override suspend fun restorePurchases() = com.iqbalansyori.izzah.domain.model.PurchaseResult.NothingToRestore
+    override suspend fun refresh() = Unit
+}

@@ -42,6 +42,7 @@ val viewModelModule = module {
     viewModel { ProtectViewModel(get(), get()) { get<KeepRunningGuide>().shouldShow() } }
     viewModel { DataViewModel(get(), get(), get()) }
     viewModel { RestoreViewModel(get(), get()) }
+    viewModel { com.iqbalansyori.izzah.presentation.paywall.PaywallViewModel(get(), get(), get()) }
     viewModel { SettingsViewModel(get(), get(), BuildConfig.VERSION_NAME, { get<BiometricChecker>().isAvailable() }, { get<DisguiseManager>().apply(it) }) }
     viewModel { SholatViewModel(get(), get(), get(), get<CityCatalog>().cities, get()) }
     viewModel {

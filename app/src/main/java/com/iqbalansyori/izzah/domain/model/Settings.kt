@@ -25,6 +25,8 @@ data class Settings(
     val location: GeoPoint? = null,
     val dhikrMorningDone: LocalDate? = null,
     val dhikrEveningDone: LocalDate? = null,
+    val isPlus: Boolean = false,
+    val plusDowngradeNotice: Boolean = false,
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -36,7 +38,8 @@ data class Settings(
             notifDzikir == other.notifDzikir && notifCheckin == other.notifCheckin && slots == other.slots &&
             lockedPackages == other.lockedPackages && lockMode == other.lockMode && disguise == other.disguise &&
             hideInRecents == other.hideInRecents && location == other.location &&
-            dhikrMorningDone == other.dhikrMorningDone && dhikrEveningDone == other.dhikrEveningDone
+            dhikrMorningDone == other.dhikrMorningDone && dhikrEveningDone == other.dhikrEveningDone &&
+            isPlus == other.isPlus && plusDowngradeNotice == other.plusDowngradeNotice
     }
 
     override fun hashCode(): Int {
@@ -61,6 +64,8 @@ data class Settings(
         h = 31 * h + (location?.hashCode() ?: 0)
         h = 31 * h + (dhikrMorningDone?.hashCode() ?: 0)
         h = 31 * h + (dhikrEveningDone?.hashCode() ?: 0)
+        h = 31 * h + isPlus.hashCode()
+        h = 31 * h + plusDowngradeNotice.hashCode()
         return h
     }
 

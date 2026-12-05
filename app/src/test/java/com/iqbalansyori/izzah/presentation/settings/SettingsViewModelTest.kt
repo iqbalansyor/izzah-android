@@ -3,6 +3,7 @@ package com.iqbalansyori.izzah.presentation.settings
 import app.cash.turbine.test
 import assertk.assertThat
 import assertk.assertions.containsExactly
+import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isTrue
@@ -64,10 +65,30 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `disguise is applied and stored`() = runTest {
+    fun `disguise is applied and stored for Plus`() = runTest {
+        settings.update { it.copy(isPlus = true) }
         vm().onAction(SettingsAction.SetDisguise(Disguise.NOTES))
         assertThat(applied).containsExactly(Disguise.NOTES)
         assertThat(settings.current().disguise).isEqualTo(Disguise.NOTES)
+    }
+
+    @Test
+    fun `non-default disguise is refused without Plus and opens the paywall`() = runTest {
+        val v = vm()
+        v.events.test {
+            v.onAction(SettingsAction.SetDisguise(Disguise.NOTES))
+            assertThat(awaitItem()).isEqualTo(SettingsEvent.OpenPaywall)
+        }
+        assertThat(applied).isEmpty()
+        assertThat(settings.current().disguise).isEqualTo(Disguise.IZZAH)
+    }
+
+    @Test
+    fun `default icon can always be chosen`() = runTest {
+        settings.update { it.copy(disguise = Disguise.NOTES) }
+        vm().onAction(SettingsAction.SetDisguise(Disguise.IZZAH))
+        assertThat(applied).containsExactly(Disguise.IZZAH)
+        assertThat(settings.current().disguise).isEqualTo(Disguise.IZZAH)
     }
 
     @Test

@@ -5,10 +5,13 @@ import androidx.lifecycle.viewModelScope
 import com.iqbalansyori.izzah.data.locale.LocaleSetter
 import com.iqbalansyori.izzah.domain.model.Disguise
 import com.iqbalansyori.izzah.domain.repository.SettingsRepository
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -21,6 +24,8 @@ class SettingsViewModel(
     private val applyDisguise: (Disguise) -> Unit = {},
 ) : ViewModel() {
     private val languageTag = MutableStateFlow(locale.current())
+    private val _events = Channel<SettingsEvent>(Channel.BUFFERED)
+    val events: Flow<SettingsEvent> = _events.receiveAsFlow()
 
     val state: StateFlow<SettingsUi> = combine(settings.settings, languageTag) { s, tag ->
         SettingsUi(
@@ -34,6 +39,8 @@ class SettingsViewModel(
             notifPrayer = s.notifPrayer,
             notifDzikir = s.notifDzikir,
             notifCheckin = s.notifCheckin,
+            isPlus = s.isPlus,
+            plusDowngradeNotice = s.plusDowngradeNotice,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUi(versionName = versionName))
 
@@ -49,10 +56,15 @@ class SettingsViewModel(
                     notifCheckin = a.checkin ?: it.notifCheckin,
                 )
             }
-            is SettingsAction.SetDisguise -> {
-                applyDisguise(a.d)
-                update { it.copy(disguise = a.d) }
+            is SettingsAction.SetDisguise -> viewModelScope.launch {
+                if (a.d != Disguise.IZZAH && !settings.current().isPlus) {
+                    _events.send(SettingsEvent.OpenPaywall)
+                } else {
+                    applyDisguise(a.d)
+                    settings.update { it.copy(disguise = a.d) }
+                }
             }
+            SettingsAction.DismissDowngradeNotice -> update { it.copy(plusDowngradeNotice = false) }
             is SettingsAction.SetLanguage -> {
                 languageTag.value = a.tag
                 locale.set(a.tag)

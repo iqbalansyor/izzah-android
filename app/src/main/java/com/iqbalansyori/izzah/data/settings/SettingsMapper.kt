@@ -46,6 +46,8 @@ object SettingsMapper {
         location = p[SettingsKeys.location]?.let { runCatching { json.decodeFromString(GeoPoint.serializer(), it) }.getOrNull() },
         dhikrMorningDone = p[SettingsKeys.dhikrMorningDay]?.let { LocalDate.fromEpochDays(it.toInt()) },
         dhikrEveningDone = p[SettingsKeys.dhikrEveningDay]?.let { LocalDate.fromEpochDays(it.toInt()) },
+        isPlus = p[SettingsKeys.isPlus] ?: defaults.isPlus,
+        plusDowngradeNotice = p[SettingsKeys.plusDowngradeNotice] ?: defaults.plusDowngradeNotice,
     )
 
     fun write(p: MutablePreferences, s: Settings) {
@@ -70,6 +72,8 @@ object SettingsMapper {
         p.putOrRemove(SettingsKeys.location, s.location?.let { json.encodeToString(GeoPoint.serializer(), it) })
         p.putOrRemove(SettingsKeys.dhikrMorningDay, s.dhikrMorningDone?.toEpochDays()?.toLong())
         p.putOrRemove(SettingsKeys.dhikrEveningDay, s.dhikrEveningDone?.toEpochDays()?.toLong())
+        p[SettingsKeys.isPlus] = s.isPlus
+        p[SettingsKeys.plusDowngradeNotice] = s.plusDowngradeNotice
     }
 
     private fun <T> MutablePreferences.putOrRemove(key: Key<T>, value: T?) {

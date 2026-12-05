@@ -13,6 +13,8 @@ data class SettingsUi(
     val notifPrayer: Boolean = true,
     val notifDzikir: Boolean = true,
     val notifCheckin: Boolean = true,
+    val isPlus: Boolean = false,
+    val plusDowngradeNotice: Boolean = false,
 )
 
 sealed interface SettingsAction {
@@ -21,5 +23,10 @@ sealed interface SettingsAction {
     data class SetTarget(val n: Int) : SettingsAction
     data class SetLanguage(val tag: String?) : SettingsAction
     data class SetDisguise(val d: Disguise) : SettingsAction
+    data object DismissDowngradeNotice : SettingsAction
     data class SetNotif(val prayer: Boolean? = null, val dzikir: Boolean? = null, val checkin: Boolean? = null) : SettingsAction
+}
+
+sealed interface SettingsEvent {
+    data object OpenPaywall : SettingsEvent
 }
